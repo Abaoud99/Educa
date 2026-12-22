@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم التربوية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #f6b93b;
+    --orange: #e67e22;
+    --blue: #1e90ff;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --dark: #0f1c33;
+    --dark2: #16264a;
+    --glass: rgba(255,255,255,0.06);
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #0f1c33 0%, #1a2b52 50%, #0d3b4f 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #fff;
+    position: relative;
+  }
+
+  /* ── خلفية متحركة ── */
+  .bg-blobs { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .35; animation: float 14s ease-in-out infinite; }
+  .blob.b1 { width: 420px; height: 420px; background: #2e6bff; top: -120px; right: -100px; }
+  .blob.b2 { width: 380px; height: 380px; background: #00c9a7; bottom: -100px; left: -90px; animation-delay: -4s; }
+  .blob.b3 { width: 300px; height: 300px; background: #f6b93b; top: 40%; left: 55%; animation-delay: -8s; }
+
+  @keyframes float {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%     { transform: translate(30px,-40px) scale(1.1); }
+  }
+
+  .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .particle { position: absolute; width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,0.35); animation: rise 12s linear infinite; }
+  @keyframes rise {
+    0%   { transform: translateY(105vh) rotate(0); opacity: 0; }
+    10%  { opacity: .8; }
+    90%  { opacity: .6; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  .container { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 40px 20px 100px; }
+
+  /* ── الهيدر ── */
+  header { text-align: center; margin-bottom: 60px; animation: fadeDown 1s ease both; }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
+
+  .logo-badge {
+    width: 90px; height: 90px; margin: 0 auto 20px;
+    background: conic-gradient(from 180deg, #f6b93b, #e67e22, #f6b93b);
+    border-radius: 26px; display: flex; align-items: center; justify-content: center;
+    font-size: 44px; box-shadow: 0 12px 40px rgba(246,185,59,.35);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+  h1 {
+    font-size: clamp(30px, 5vw, 52px); font-weight: 900; letter-spacing: 1px;
+    background: linear-gradient(90deg, #f6b93b, #fff, #74b9ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .subtitle { margin-top: 12px; font-size: clamp(14px, 2.4vw, 19px); color: rgba(255,255,255,0.65); font-weight: 600; }
+
+  .divider {
+    width: 160px; height: 4px; margin: 26px auto 0; border-radius: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* ── البطاقات ── */
+  .cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--glass);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    padding: 44px 30px 36px;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: transform .45s cubic-bezier(.2,.9,.3,1.3), box-shadow .45s, border-color .45s;
+    overflow: hidden;
+    opacity: 0;
+    animation: popIn .8s ease forwards;
+  }
+  .card:nth-child(1) { animation-delay: .15s; }
+  .card:nth-child(2) { animation-delay: .30s; }
+  .card:nth-child(3) { animation-delay: .45s; }
+
+  @keyframes popIn { from { opacity: 0; transform: translateY(50px) scale(.9); } to { opacity: 1; transform: none; } }
+
+  .card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 0%, var(--accent), transparent 70%);
+    opacity: 0; transition: opacity .45s;
+  }
+  .card:hover { transform: translateY(-14px) scale(1.03); box-shadow: 0 24px 60px var(--shadow); border-color: var(--accent); }
+  .card:hover::before { opacity: .18; }
+
+  .card .icon {
+    position: relative;
+    width: 92px; height: 92px; margin: 0 auto 22px;
+    border-radius: 26px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px;
+    box-shadow: 0 10px 30px var(--shadow);
+    transition: transform .45s;
+  }
+  .card:hover .icon { transform: rotate(-8deg) scale(1.12); }
+
+  .card h2 { position: relative; font-size: 26px; font-weight: 800; margin-bottom: 10px; }
+  .card p  { position: relative; font-size: 15px; color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 22px; }
+
+  .btn {
+    position: relative;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 30px; border-radius: 50px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    font-weight: 800; font-size: 16px; color: #fff;
+    transition: gap .3s, transform .3s;
+  }
+  .card:hover .btn { gap: 16px; transform: scale(1.05); }
+
+  .card.c-points   { --accent: #f6b93b; --accent2: #e67e22; --shadow: rgba(230,126,34,.35); }
+  .card.c-exams    { --accent: #4facfe; --accent2: #1e5bff; --shadow: rgba(63,120,255,.35); }
+  .card.c-absence  { --accent: #ff6b6b; --accent2: #d63031; --shadow: rgba(255,107,107,.35); }
+
+  /* ── الفوتر ── */
+  footer {
+    margin-top: 80px; text-align: center; color: rgba(255,255,255,0.55);
+    font-size: 15px; animation: fadeDown 1.4s ease both;
+  }
+  footer .heart { color: #ff6b6b; }
+  .footer-box {
+    display: inline-block; padding: 14px 36px; border-radius: 60px;
+    background: var(--glass); border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+  }
+  .footer-box .dev { font-weight: 800; color: var(--gold); letter-spacing: .5px; }
+</style>
+</head>
+<body>
+
+<div class="bg-blobs">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+</div>
+<div class="particles" id="particles"></div>
+
+<div class="container">
+
+  <header>
+    <div class="logo-badge">🏫</div>
+    <h1>لوحة التحكّم التربوية</h1>
+    <p class="subtitle">نظام متكامل لإدارة النقاط، الامتحانات والغيابات — كل ملفاتك في مكان واحد</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="cards">
+
+    <a href="points_Sheet.html" class="card c-points">
+      <div class="icon">📊</div>
+      <h2>ورقة النقاط</h2>
+      <p>تتبّع وتسجيل نقاط التلاميذ بكل سهولة ودقة، مع إحصائيات شاملة لكل القسم والمادة.</p>
+      <span class="btn">فتح الملف ⬅</span>
+    </a>
+
+    <a href="exams_sheet.html" class="card c-exams">
+      <div class="icon">📝</div>
+      <h2>ورقة الامتحانات</h2>
+      <p>برمجة وجدولة جميع الامتحانات والاختبارات، وتنظيم تواريخ الدورة والمراقبة باحترافية.</p>
+      <span class="btn">فتح الملف ⬅</span>
+    </a>
+
+    <a href="absence_sheet.html" class="card c-absence">
+      <div class="icon">🗓️</div>
+      <h2>ورقة الغيابات</h2>
+      <p>تسجيل ومتابعة غيابات التلاميذ والأساتذة، مع تقارير دقيقة للمراقبة والتتبّع اليومي.</p>
+      <span class="btn">فتح الملف ⬅</span>
+    </a>
+
+  </div>
+
+  <footer>
+    <div class="footer-box">
+      تصميم وتطوير: <span class="dev">Rachid Abaoud</span> <span class="heart">❤</span> © 2026
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // جزيئات عائمة
+  const wrap = document.getElementById('particles');
+  for (let i = 0; i < 26; i++) {
+    const p = document.createElement('span');
+    p.className = 'particle';
+    p.style.right = Math.random() * 100 + '%';
+    p.style.animationDuration = (7 + Math.random() * 9) + 's';
+    p.style.animationDelay = (-Math.random() * 12) + 's';
+    p.style.width = p.style.height = (3 + Math.random() * 5) + 'px';
+    wrap.appendChild(p);
+  }
+
+  // تأثير 3D خفيف عند تحريك الفأرة
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `translateY(-14px) scale(1.03) rotateX(${-y*8}deg) rotateY(${x*8}deg)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+</script>
+
+</body>
+</html>

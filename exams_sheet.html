@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تنقيط فروض المراقبة المستمرة — مادة الفلسفة</title>
+<style>
+:root{
+  --bg:#f7f3ea;
+  --ink:#15262b;
+  --muted:#647a80;
+  --line:#e4ddcd;
+  --brand:#0f3d3e;
+  --brand-2:#157a6e;
+  --accent:#d98324;
+  --accent-2:#f2b95c;
+  --card:#fffdf8;
+  --good:#1f8a5b;
+  --bad:#c2483f;
+  --shadow:0 10px 30px rgba(15,61,62,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 420px at 100% -10%, #fbeed6 0%, transparent 60%),
+    radial-gradient(700px 380px at -10% 110%, #e7f1ec 0%, transparent 60%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI","Noto Naskh Arabic","Traditional Arabic",Tahoma,Arial,sans-serif;
+  font-size:15px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== الترويسة ===== */
+.top{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#0d3536,#12655e 62%,#157a6e);
+  color:#fff;padding:20px clamp(16px,4vw,44px);
+  display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
+  box-shadow:0 8px 26px rgba(15,61,62,.18);
+}
+.top::before,.top::after{content:"";position:absolute;border-radius:50%;background:rgba(242,185,92,.15);pointer-events:none}
+.top::before{width:260px;height:260px;top:-140px;left:-70px}
+.top::after{width:180px;height:180px;bottom:-110px;left:32%}
+.brand{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.logo{
+  width:54px;height:54px;border-radius:18px;flex:0 0 auto;
+  display:grid;place-items:center;font-size:27px;font-weight:800;color:#0f3d3e;
+  background:linear-gradient(160deg,#f8dfb2,#e0a458);
+  box-shadow:0 8px 20px rgba(0,0,0,.2);
+}
+h1{margin:0;font-size:clamp(18px,2.4vw,25px);font-weight:800;letter-spacing:.2px}
+.brand p{margin:2px 0 0;font-size:13px;opacity:.85}
+.credit{
+  position:relative;z-index:1;font-size:13px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  padding:9px 16px;border-radius:999px;backdrop-filter:blur(2px);
+}
+.credit strong{color:#ffd591}
+
+/* ===== الهيكل ===== */
+.shell{
+  max-width:1320px;margin:0 auto;padding:20px clamp(12px,3vw,28px) 48px;
+  display:grid;grid-template-columns:286px minmax(0,1fr);gap:20px;align-items:start;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  box-shadow:var(--shadow);
+}
+.sidebar{padding:16px 14px;position:sticky;top:16px}
+.side-title{
+  margin:2px 6px 12px;font-size:14px;font-weight:800;color:var(--brand);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.side-title span{font-size:12px;font-weight:600;color:var(--muted);background:#f1ecdf;border-radius:999px;padding:2px 10px}
+.class-list{display:flex;flex-direction:column;gap:8px}
+.cls{
+  text-align:right;width:100%;cursor:pointer;font:inherit;color:inherit;
+  background:#fdfaf2;border:1px solid var(--line);border-radius:14px;
+  padding:10px 12px;transition:transform .12s ease, border-color .12s, background .12s;
+}
+.cls:hover{transform:translateX(-2px);border-color:#cfc6b0}
+.cls.is-on{background:linear-gradient(135deg,#0f3d3e,#157a6e);border-color:#0f3d3e;color:#fff;box-shadow:0 8px 18px rgba(15,61,62,.2)}
+.cls-name{display:block;font-weight:700;font-size:13.5px;line-height:1.45}
+.cls-meta{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);margin-top:5px}
+.cls.is-on .cls-meta{color:rgba(255,255,255,.8)}
+.mini{height:5px;border-radius:99px;background:#e9e2d2;overflow:hidden;margin-top:7px}
+.cls.is-on .mini{background:rgba(255,255,255,.24)}
+.mini > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e0a458,#f2b95c);transition:width .2s}
+
+/* ===== المحتوى ===== */
+.main{padding:16px clamp(12px,2.4vw,22px) 18px;min-width:0}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:#f1ecdf;border-radius:14px;border:1px solid var(--line)}
+.tab{
+  font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:0;border-radius:11px;
+  padding:8px 20px;background:transparent;color:#5d6f74;transition:all .15s;
+}
+.tab:hover{color:var(--brand)}
+.tab.is-on{background:#fffdf8;color:var(--brand);box-shadow:0 3px 10px rgba(15,61,62,.12)}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-top:14px}
+.tool-info h2{margin:0;font-size:19px;color:var(--brand);font-weight:800}
+.tool-info p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.btn{
+  font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border-radius:12px;
+  padding:10px 18px;border:1px solid transparent;transition:transform .12s, box-shadow .12s, background .12s;
+}
+.btn:active{transform:translateY(1px)}
+.pdf{background:linear-gradient(135deg,#d98324,#e6a34a);color:#fff;box-shadow:0 8px 18px rgba(217,131,36,.28)}
+.pdf:hover{box-shadow:0 10px 22px rgba(217,131,36,.36)}
+
+.formula{
+  margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  background:#fdf3e2;border:1px dashed #e5c79a;border-radius:14px;
+  padding:9px 14px;font-size:12.5px;color:#7a4d13;
+}
+.formula b{color:#8c4f0c}
+.fx{font-weight:700;direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Tahoma,sans-serif;font-size:12.5px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+.stat{background:#fbf7ee;border:1px solid var(--line);border-radius:14px;padding:9px 12px}
+.stat .k{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+.stat .v{display:block;font-size:19px;font-weight:800;color:var(--brand);line-height:1.3}
+.stat.good .v{color:var(--good)}
+.stat.bad .v{color:var(--bad)}
+
+.table-wrap{
+  margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:auto;
+  max-height:min(66vh,760px);background:#fff;
+}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:660px}
+thead th{
+  position:sticky;top:0;z-index:2;background:#f3eee1;color:#3c5257;
+  font-size:12.5px;font-weight:800;padding:10px 8px;text-align:center;
+  border-bottom:2px solid #e3dbc8;white-space:nowrap;
+}
+thead th.c-name{text-align:right;min-width:230px}
+thead th.c-num{width:52px}
+tbody td{padding:6px 8px;border-bottom:1px solid #f1ebdd;font-size:14px}
+tbody tr:nth-child(even){background:#fdfbf5}
+tbody tr:hover{background:#fbf4e6}
+td.c-num{text-align:center;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+td.c-name{font-weight:600}
+td.c-grade{text-align:center}
+.num-in{
+  width:76px;font:inherit;font-weight:700;font-size:14.5px;text-align:center;
+  padding:7px 6px;border:1px solid #dfd8c6;border-radius:10px;background:#fff;
+  color:var(--ink);font-variant-numeric:tabular-nums;transition:border-color .12s, box-shadow .12s;
+}
+.num-in:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(21,122,110,.14)}
+.num-in.is-bad{border-color:#e0a49f;background:#fdf2f1}
+td.c-total{text-align:center}
+.tot{
+  display:inline-flex;align-items:center;justify-content:center;min-width:66px;
+  padding:5px 12px;border-radius:999px;font-weight:800;font-size:14px;
+  background:#eef1ee;color:#8a9a9e;font-variant-numeric:tabular-nums;
+}
+.tot.ok{background:#e4f5ec;color:var(--good)}
+.tot.ko{background:#fbe9e7;color:var(--bad)}
+.empty{padding:40px 16px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ===== الطباعة ===== */
+.print-head,.print-foot{display:none}
+@media print{
+  @page{size:A4 portrait;margin:8mm}
+  html{height:auto;margin:0;padding:0}
+  body{
+    background:#fff;font-size:10px;color:#000;margin:0;padding:0;
+    display:flex;flex-direction:column;justify-content:center;
+    min-height:281mm;
+  }
+  dialog{display:none!important}
+  tr,td,th{page-break-inside:avoid;break-inside:avoid}
+  table,.table-wrap{page-break-inside:avoid;break-inside:avoid}
+  .top,.sidebar,.tabs,.toolbar,.formula,.stats,.table-wrap{box-shadow:none}
+  .top,.sidebar,.tabs,.toolbar,.formula,.stats{display:none!important}
+  .shell{display:block;max-width:none;padding:0;margin:0;flex:0 0 auto}
+  .card{border:0;background:#fff;margin:0}
+  .main{padding:0;margin:0}
+  .print-head{display:block;text-align:center;margin-bottom:4px}
+  .print-head .ph-line{font-size:9px;line-height:1.3;color:#333}
+  .print-head h2{margin:2px 0 3px;font-size:13px}
+  .ph-row{display:flex;justify-content:space-between;gap:10px;font-size:9.5px;border-bottom:1.2px solid #000;padding-bottom:2px;margin-bottom:2px}
+  .print-head .ph-row + .ph-row{border-bottom:0;padding-top:1px}
+  .ph-fx{font-size:8.5px;color:#333}
+  .table-wrap{max-height:none;overflow:visible;border:1px solid #000;border-radius:0;margin-top:3px}
+  table{min-width:0;width:100%;border-collapse:collapse}
+  thead th{position:static;background:#eee!important;border:1px solid #000;color:#000;font-size:9px;padding:2px 3px;line-height:1.15}
+  tbody td{border:1px solid #000;padding:var(--ppad,2px 4px);font-size:var(--pfs,9.4px);line-height:1.15}
+  tbody td:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  tbody tr:nth-child(even){background:#fafafa!important}
+  .num-in{border:0;background:transparent;padding:0;width:auto;font-size:var(--pfs,9.4px);font-weight:600}
+  .tot{background:transparent;padding:0;min-width:0;color:#000;font-weight:700;font-size:var(--pfs,9.4px)}
+  .print-foot{display:flex;justify-content:space-between;margin-top:6px;font-size:9px;color:#222}
+  .sign{margin-top:16px;display:flex;justify-content:flex-start}
+}
+
+/* ===== النوافذ ===== */
+dialog{border:0;border-radius:20px;padding:0;width:min(760px,94vw);max-width:min(760px,94vw);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(15,61,62,.35)}
+dialog::backdrop{background:rgba(10,32,33,.45)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:linear-gradient(120deg,#0d3536,#157a6e);color:#fff}
+.dlg-head h3{margin:0;font-size:16px;font-weight:800}
+.x{width:32px;height:32px;border:0;border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font-size:16px;cursor:pointer}
+.dlg-tabs{display:flex;gap:6px;padding:12px 18px 0}
+.dt{font:inherit;font-weight:700;font-size:13px;border:1px solid var(--line);background:#f6f1e5;color:#54696e;border-radius:10px;padding:7px 14px;cursor:pointer}
+.dt.is-on{background:#0f3d3e;border-color:#0f3d3e;color:#fff}
+.dlg-body{padding:14px 18px 18px;max-height:70vh;overflow:auto}
+.fld{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.fld label{font-size:12.5px;font-weight:700;color:#41565b}
+.fld input,.fld textarea{font:inherit;font-size:14px;padding:8px 11px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);width:100%}
+.fld textarea{resize:vertical;line-height:1.6}
+.fld input:focus,.fld textarea:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px rgba(21,122,110,.14)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:11.5px;color:var(--muted);margin:0 0 10px}
+.dlg-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn.primary{background:linear-gradient(135deg,#0f3d3e,#157a6e);color:#fff}
+.btn.ghost{background:#f1ecdf;color:#41565b;border-color:#e2dac8}
+.mng-list{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.mng{display:flex;align-items:center;gap:10px;background:#fbf7ee;border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-size:13.5px}
+.mng b{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mng .cnt{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.mng .btn{padding:6px 12px;font-size:12px}
+
+/* ===== الهاتف ===== */
+@media (max-width:920px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{position:static;order:2}
+  .main{order:1}
+  .class-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .toolbar{align-items:flex-start}
+  .pdf{width:100%}
+  .row2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo">ف</div>
+    <div>
+      <h1>تنقيط فروض المراقبة المستمرة</h1>
+      <p id="brandSub">مادة الفلسفة — فروض المراقبة المستمرة</p>
+    </div>
+  </div>
+  <div class="credit" id="brandCredit">إعداد وتطوير: رشيد ابعوض</div>
+</header>
+
+<div class="print-head">
+  <div class="ph-line" id="pLine1"></div>
+  <div class="ph-line" id="pLine2"></div>
+  <h2 id="pTitle"></h2>
+  <div class="ph-row"><span id="pClass"></span><span id="pCycle"></span><span id="pYear"></span></div>
+  <div class="ph-row"><span id="pTeacher"></span><span id="pDate"></span></div>
+  <div class="ph-fx">المجموع = ((الفرض الأول + الفرض الثاني) ÷ 2) × 75% + الأنشطة المندمجة × 25%</div>
+</div>
+
+<main class="shell">
+  <aside class="card sidebar">
+    <h2 class="side-title">الأقسام <span id="clsCount">0</span></h2>
+    <div class="class-list" id="classList"></div>
+  </aside>
+
+  <section class="card main">
+    <div class="tabs" id="cycleTabs">
+      <button class="tab is-on" data-cycle="1" type="button">الدورة الأولى</button>
+      <button class="tab" data-cycle="2" type="button">الدورة الثانية</button>
+    </div>
+
+    <div class="toolbar">
+      <div class="tool-info">
+        <h2 id="curClass">—</h2>
+        <p id="curMeta">—</p>
+      </div>
+      <div class="dlg-foot" style="margin:0">
+        <button class="btn ghost" id="btnSet" type="button">⚙️ الإعدادات</button>
+        <button class="btn pdf" id="btnPdf" type="button">تصدير PDF للدورة</button>
+      </div>
+    </div>
+
+    <div class="formula">
+      <b>طريقة الحساب:</b>
+      <span class="fx">((الفرض الأول + الفرض الثاني) ÷ 2) × 0.75 + الأنشطة المندمجة × 0.25</span>
+      <span>— يُحتسب المجموع تلقائيًا بعد إدخال النقط الثلاث.</span>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="table-wrap">
+      <table id="grid">
+        <thead>
+          <tr>
+            <th class="c-num">ر.ت</th>
+            <th class="c-name">الاسم الكامل</th>
+            <th>الفرض الأول</th>
+            <th>الفرض الثاني</th>
+            <th>الأنشطة المندمجة</th>
+            <th>المجموع /20</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <div class="dlg-head">
+    <h3>الإعدادات</h3>
+    <button class="x" id="dlgX" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="dlg-tabs">
+    <button class="dt is-on" data-tab="head" type="button">الترويسة والمادة</button>
+    <button class="dt" data-tab="cls" type="button">الأقسام</button>
+  </div>
+  <div class="dlg-body">
+    <div data-sec="head">
+      <div class="row2">
+        <div class="fld"><label for="sSubject">المادة</label><input id="sSubject" placeholder="مثال: الفلسفة"></div>
+        <div class="fld"><label for="sYear">الموسم الدراسي</label><input id="sYear" placeholder="2026/2027"></div>
+      </div>
+      <div class="fld"><label for="sLine1">السطر الأول للترويسة</label><input id="sLine1"></div>
+      <div class="fld"><label for="sLine2">الأكاديمية / المديرية</label><input id="sLine2"></div>
+      <div class="fld"><label for="sSchool">المؤسسة</label><input id="sSchool"></div>
+      <div class="fld"><label for="sTeacher">الأستاذ(ة)</label><input id="sTeacher"></div>
+      <p class="hint">تظهر هذه البيانات في ترويسة التطبيق وفي أعلى ملف PDF المصدّر.</p>
+      <div class="dlg-foot">
+        <button class="btn primary" id="saveHead" type="button">حفظ التغييرات</button>
+        <button class="btn ghost" id="resetHead" type="button">استعادة الافتراضي</button>
+      </div>
+    </div>
+    <div data-sec="cls" hidden>
+      <div class="mng-list" id="mngList"></div>
+      <h4 style="margin:4px 0 10px;font-size:14px">إضافة قسم جديد</h4>
+      <div class="fld"><label for="newName">اسم القسم</label><input id="newName" placeholder="مثال: الأولى باك علوم إنسانية 5"></div>
+      <div class="fld">
+        <label for="newStudents">لائحة التلاميذ</label>
+        <textarea id="newStudents" rows="6" placeholder="كل سطر: رقم التلميذ، الاسم الكامل، تاريخ الازدياد&#10;أو الاسم الكامل فقط"></textarea>
+      </div>
+      <p class="hint">يمكن استيراد ملف CSV / TXT فيُقرأ محتواه في الخانة أعلاه قبل الإضافة.</p>
+      <div class="dlg-foot">
+        <button class="btn primary" id="addCls" type="button">إضافة القسم</button>
+        <button class="btn ghost" id="pickFile" type="button">استيراد من ملف</button>
+      </div>
+      <input type="file" id="newFile" accept=".csv,.tsv,.txt,text/plain" hidden>
+    </div>
+  </div>
+</dialog>
+
+<div class="print-foot">
+  <span id="pSign"></span>
+  <span>التوقيع: ............................</span>
+</div>
+
+<script>
+(function(){
+"use strict";
+const SEED=[
+  {
+    name: "الأولى باك علوم إنسانية 1",
+    students: [
+      ["D131716727","بويحيا عبد الصمد","08/04/2006"],
+      ["D134810770","السكني عبد الرحمان","17/07/2007"],
+      ["D135667132","أيت لخلفت محمد","30/01/2008"],
+      ["D137793765","حلسهل زينب","08/01/2008"],
+      ["D137838468","الهاجير رضا","23/06/2006"],
+      ["D142044429","خلطنت حنان","28/11/2007"],
+      ["D143105610","اهني هدى","16/01/2009"],
+      ["D143151470","أيت الدرحم كوثر","25/12/2008"],
+      ["D148081376","وعزو غزلان","20/04/2008"],
+      ["D148151715","الفاطمي خديجة","08/09/2008"],
+      ["D150067947","زينوف محمد رضى","24/03/2009"],
+      ["D152044993","اورئص محمد","25/10/2009"],
+      ["D154048024","اكسران نور الدين","13/06/2009"],
+      ["D156063257","السعيدي أنس","02/05/2009"],
+      ["D156067857","حمير زينب","09/07/2009"],
+      ["D157001213","ايت بوجمع سليمان","27/12/2009"],
+      ["D157001221","اوفقير محمد","24/11/2009"],
+      ["D157059797","أوغي صلاح الدين","26/11/2009"],
+      ["D159045039","الموكن اسماعيل","19/05/2009"],
+      ["D159067874","الفحلي كوثر","07/06/2009"],
+      ["D165000206","الباهي زكرياء","26/10/2009"],
+      ["R162007352","اخراز اكرام","28/06/2010"],
+      ["R162049384","اللطيف مبارك","01/10/2010"],
+      ["R163048434","الزهري رضى","09/06/2010"],
+      ["R164028753","رحال كوثر","06/03/2011"],
+      ["R164032985","الفهيم حياة","12/11/2010"],
+      ["R164037770","صغير حكيمة","29/01/2011"],
+      ["R164049470","ايت هرو اسماء","09/03/2010"],
+      ["R166007397","امزيل الهام","28/05/2010"],
+      ["R167037814","القورات عمر","03/07/2010"],
+      ["R167052197","أوسعيد حنان","04/06/2010"],
+      ["R168048416","المناني ابراهيم","31/10/2010"]
+    ]
+  },
+  {
+    name: "الأولى باك علوم إنسانية 3",
+    students: [
+      ["D138779567","نايت بوادار هشام","25/07/2007"],
+      ["D155075632","ناي خديجة","09/03/2009"],
+      ["D157001232","ايت سي سعيد ابوبكر","22/09/2009"],
+      ["D157044971","نايت بوادار موراد","04/10/2009"],
+      ["D158056076","ايت الفقير معاذ","23/03/2009"],
+      ["D159067899","أقرعوش ياسين","11/07/2009"],
+      ["D163000153","ايت بوزيد سهام","12/08/2009"],
+      ["G140103896","أتبوط معاد","29/05/2008"],
+      ["G163011515","محتفيظ زينب","07/01/2010"],
+      ["J162003745","هزو فاطمة","10/03/2010"],
+      ["R160033001","اشعوفي مروة","12/10/2010"],
+      ["R160033004","مولاتاي هاجر","21/12/2010"],
+      ["R160036624","بوعلام سعيدة","17/11/2010"],
+      ["R160051570","اوبلا خديجة","19/04/2010"],
+      ["R161028668","بوشوافة نادية","22/05/2010"],
+      ["R161033025","لمنارة فاطمة الزهراء","02/04/2011"],
+      ["R161049689","بوشوافة خديجة","27/05/2010"],
+      ["R162007339","ايت وكريم فاطمة الزهراء","10/12/2010"],
+      ["R162007351","لمريس سلمى","19/03/2011"],
+      ["R162029523","بلعريبي سميرة","15/07/2010"],
+      ["R162049373","باعزيز محمد","11/08/2010"],
+      ["R163011649","ايت الحاج محند لطيفة","12/01/2010"],
+      ["R163028667","المويم هجر","08/03/2010"],
+      ["R163028686","علا عبدالاله","15/10/2010"],
+      ["R164036647","باهي انور","17/06/2010"],
+      ["R164048385","ابنكسار أسامة","22/09/2010"],
+      ["R164052190","المرسلي سميرة","11/02/2010"],
+      ["R165028424","هني ميلودة","28/02/2010"],
+      ["R165028664","الغمري اية","26/12/2010"],
+      ["R166007384","انكمار منال","09/03/2010"],
+      ["R166036678","الغمري كوثر","29/03/2011"],
+      ["R167056036","عيبي حذيفة","12/01/2010"],
+      ["R168028782","السالمي سكينة","28/08/2010"],
+      ["R168049391","أكزوا معاد","01/08/2010"],
+      ["R168052200","الحمري ملاك","16/07/2010"],
+      ["R168052205","نايت تكوشت هجر","01/06/2011"]
+    ]
+  },
+  {
+    name: "الأولى باك علوم إنسانية 4",
+    students: [
+      ["D132495644","الحسني المهدي","26/03/2008"],
+      ["D133495663","نبيه محمد","21/02/2008"],
+      ["D133871397","لواح زكريا","22/12/2005"],
+      ["D136854351","بوشنتوف محمد","06/10/2006"],
+      ["D137245583","زكار عبدالله","15/02/2007"],
+      ["D141151693","أقرعوش حسن","28/02/2009"],
+      ["D142044382","بوكريم أبو بكر","17/07/2007"],
+      ["D142044437","بوعلام خديجة","22/11/2007"],
+      ["D142127668","الزاو عبد الباسط","06/10/2008"],
+      ["D143085700","ايت الحاج على محمد","04/09/2008"],
+      ["D143092638","ايت بوجمع حمزة","21/10/2006"],
+      ["D145151468","صغير محمد","04/10/2008"],
+      ["D148077245","عطلاش فاطمة","16/02/2009"],
+      ["D150066425","الحمري جهان","08/02/2009"],
+      ["D152045017","ايت تمسك مروان","31/08/2009"],
+      ["D154001272","الحرش حفصة","02/11/2010"],
+      ["D154001278","الشرعي محمد","13/11/2009"],
+      ["D155060053","بوشفر وئام","16/03/2010"],
+      ["D155067824","الحياني علي","17/09/2009"],
+      ["D155079026","عميرا خديجة","20/12/2009"],
+      ["D156046122","الحياني اسماء","26/05/2009"],
+      ["D158048953","الباز عمر","07/04/2008"],
+      ["D158059780","الكرماط الحبيب","06/01/2009"],
+      ["D159067885","اكزوا ادم","06/06/2009"],
+      ["R161007408","الحرش اسماء","16/10/2010"],
+      ["R162007350","ايت سي سعيد آية","30/03/2010"],
+      ["R163028418","الكعوش مريم","22/02/2011"],
+      ["R164036742","اعلا فاطمة الزهراء","24/06/2010"],
+      ["R164037768","بوشطرت مريم","10/09/2010"],
+      ["R164048389","لرجام فاطمة الزهراء","25/05/2010"],
+      ["R165020791","ايت عمران نهيلة","10/06/2010"],
+      ["R165052193","أفركلا سهام","08/09/2010"],
+      ["R166007387","الحيداوي ايمن","28/08/2010"],
+      ["R166050504","ايت وحمو فاطمة","07/03/2010"],
+      ["R168024134","بواملالن يوسف","25/11/2009"]
+    ]
+  },
+  {
+    name: "الثانية باك علوم إنسانية 3",
+    students: [
+      ["D133495666","المسيوي مروان","19/04/2007"],
+      ["D135415167","ستيتو محمد","22/08/2006"],
+      ["D138838453","حجباني مبارك","28/08/2007"],
+      ["D143073915","ايت السات ايمان","11/11/2008"],
+      ["D143077159","افلاح اية","16/07/2008"],
+      ["D143150653","غنام مريم","27/09/2008"],
+      ["D145122542","بوشفر هجر","04/02/2008"],
+      ["D147037805","الشهوب امين","12/02/2007"],
+      ["D147048853","أكزو فاطمة الزهراء","14/01/2008"],
+      ["D148150579","سعدوني هبة","09/02/2008"],
+      ["D148150581","أبو عنان يحيى","14/08/2008"],
+      ["D148151717","ستي سلمان","24/03/2009"],
+      ["D149073873","ايت محمد سعيدة","23/09/2008"],
+      ["D149117869","المرابط اسامة","02/10/2009"],
+      ["D149137972","ناصر أيوب","25/09/2008"],
+      ["D149150588","بوفكارة محمد امين","23/07/2008"],
+      ["D149151738","زينو اسماء","01/11/2008"],
+      ["D150066432","ايت لحسن أحمو فاطمة الزهراء","28/08/2009"],
+      ["D152060224","ايت العرب اسامة","26/12/2009"],
+      ["D152063233","علا فاطمة الزهراء","14/12/2009"],
+      ["D153001296","لهبوب دعاء","05/07/2009"],
+      ["D153059794","زموم محمد","05/09/2009"],
+      ["D153066366","الصلابي صفاء","25/09/2009"],
+      ["D154001254","اد لحسن سارة","13/12/2009"],
+      ["D154001255","نايت مبارك حسناء","28/12/2009"],
+      ["D154059631","العراج خديجة","11/03/2009"],
+      ["D154059704","بوكريم سكينة","08/09/2009"],
+      ["D154060231","الكابي ابتسام","13/08/2009"],
+      ["D154060232","الكابي حياة","19/08/2009"],
+      ["D154063223","علا مروة","21/07/2009"],
+      ["D155044275","المناري الحسين","11/03/2009"],
+      ["D155062380","ايت سعيد القاضي فاطمة","17/03/2010"],
+      ["D158042472","المودن كوثر","17/06/2009"]
+    ]
+  },
+  {
+    name: "الثانية باك علوم إنسانية 4",
+    students: [
+      ["D130415161","الكليتة عبد السلام","27/07/2006"],
+      ["D132259349","ايت محند الهام","22/02/2007"],
+      ["D134494166","بوعلام حمزة","12/12/2007"],
+      ["D135266623","العكداوي اسماء","30/08/2004"],
+      ["D135494122","لفردي الياس","31/03/2008"],
+      ["D136495656","الزياني فاطمة الزهراء","20/06/2007"],
+      ["D136600117","موسي هشام","08/05/2007"],
+      ["D136794699","الحمري محمد","28/01/2006"],
+      ["D137259380","الأمين ابراهيم","11/07/2006"],
+      ["D137767690","عوفير عمر","23/06/2007"],
+      ["D138767643","بوقف حمزة","22/06/2007"],
+      ["D140037779","زينوف خديجة","09/08/2007"],
+      ["D143086944","نايت اوبلا حسناء","02/12/2009"],
+      ["D143151472","الشهوب هجر","07/03/2008"],
+      ["D145044454","العيشي مريم","29/11/2007"],
+      ["D145073908","اوفقير صفاء","02/12/2009"],
+      ["D145073914","ايت مندو سعيدة","09/03/2008"],
+      ["D145122629","بخاسهم فاطمة الزهراء","02/01/2009"],
+      ["D146073901","مازوز أنور","01/09/2009"],
+      ["D147122536","نعمان ميلود","15/03/2009"],
+      ["D152060227","ضوبيل ربيع","24/03/2010"],
+      ["D152067956","النادري آدم","16/09/2009"],
+      ["D153066353","النشاط ابراهيم","16/07/2009"],
+      ["D154001249","لمصيوي شيماء","09/09/2009"],
+      ["D154066329","امدلو هبة","28/06/2009"],
+      ["D156001244","فرك اميمة","09/07/2009"],
+      ["D156058999","الضونج هبة","01/01/2010"],
+      ["D157001217","توالي ايمن","14/08/2009"],
+      ["D157061419","ايت مبارك محمد","29/09/2009"],
+      ["D158060035","نعمان اسماء","07/04/2009"]
+    ]
+  },
+  {
+    name: "الثانية باك علوم فيزيائية 3",
+    students: [
+      ["D133495670","حيدة سلوى","29/07/2007"],
+      ["D135692326","القويبع إيمان","21/12/2007"],
+      ["D136854350","بوشنتوف عماد","02/03/2007"],
+      ["D140048815","ارحة زكرياء","14/11/2007"],
+      ["D142037792","بنسعيد فاطمة الزهراء","30/07/2007"],
+      ["D142073895","افرهان احمد","22/03/2009"],
+      ["D142151484","شاكر خولة","07/07/2008"],
+      ["D142151703","بوالباروض مريم","26/10/2008"],
+      ["D144073947","ايت الكريف محمد عماد","01/02/2009"],
+      ["D144076291","ايت بلا سميرة","22/06/2008"],
+      ["D144089910","مرسيس سعد","28/07/2008"],
+      ["D144148465","الغربي أشرف","12/03/2008"],
+      ["D145044451","امحمدي نسرين","18/08/2007"],
+      ["D146037791","بوشطرت عبد الرحمان","17/01/2008"],
+      ["D146044458","زاكي أيوب","13/01/2008"],
+      ["D147073890","بنزروال حنان","01/10/2009"],
+      ["D149073877","اوبلا حسناء","07/06/2008"],
+      ["D149151725","البستان سهام","06/08/2008"],
+      ["D150059696","اوعلا غزلان","04/11/2009"],
+      ["D150067925","شهاب شيماء","19/10/2009"],
+      ["D151067914","العجالي هناء","01/11/2010"],
+      ["D151067922","العمري فاطمة الزهراء","09/01/2009"],
+      ["D152067937","عابدي زكرياء","28/02/2010"],
+      ["D153001312","ايت عبد الكريم مريم","08/08/2009"],
+      ["D153066371","اومادي عبد الغني","14/08/2009"],
+      ["D153066372","اومادي اسية","21/07/2009"],
+      ["D153066387","الزرير وديع","27/05/2009"],
+      ["D154001256","زوماق سلمى","21/06/2009"],
+      ["D154001257","ايت الكريف ابتسام","10/04/2009"],
+      ["D154059733","أيت اصغير صفية","11/05/2009"],
+      ["D154066339","الشلاوش يوسف","26/08/2009"],
+      ["D154066340","البرنوسي سهام","29/08/2009"],
+      ["D155067875","بوشنتوف هبة","08/04/2009"],
+      ["D156001241","اكروش ايمان","24/04/2009"],
+      ["D156075631","الشهوب حليمة","21/01/2010"],
+      ["D159056072","ايت عثمان هبة","09/05/2009"],
+      ["D159067817","زاكي نزهة","11/05/2009"],
+      ["D167000168","امجاض نعيمة","25/09/2009"]
+    ]
+  }
+];
+const LS_KEY='philo_cc_v1';
+const DEFAULT_SETTINGS={
+  subject:'الفلسفة',
+  year:'2026/2027',
+  line1:'المملكة المغربية — وزارة التربية الوطنية والتعليم الأولي والرياضة',
+  line2:'الأكاديمية الجهوية للتربية والتكوين — المديرية الإقليمية',
+  school:'الثانوية التأهيلية',
+  teacher:'رشيد ابعوض'
+};
+function normSettings(v){
+  const d=Object.assign({},DEFAULT_SETTINGS);
+  if(v&&typeof v==='object'){
+    Object.keys(d).forEach(k=>{ if(typeof v[k]==='string') d[k]=v[k]; });
+  }
+  return d;
+}
+const CYCLE_NAME={1:'الدورة الأولى',2:'الدورة الثانية'};
+const FIELDS=['e1','e2','aa'];
+const $=s=>document.querySelector(s);
+
+/* ---------- الحالة ---------- */
+function seedState(){
+  return {
+    classes:SEED.map((c,i)=>({
+      id:'c'+(i+1),
+      name:c.name,
+      students:c.students.map(s=>({code:s[0],name:s[1],dob:s[2]}))
+    })),
+    grades:{}, classId:'c1', cycle:1,
+    settings:normSettings(null)
+  };
+}
+function load(){
+  const base=seedState();
+  try{
+    const raw=localStorage.getItem(LS_KEY);
+    if(!raw) return base;
+    const s=JSON.parse(raw);
+    if(!s) return base;
+    base.settings=normSettings(s.settings);
+    if(!Array.isArray(s.classes)) return base;
+    base.classes=s.classes;
+    base.grades=(s.grades&&typeof s.grades==='object')?s.grades:{};
+    base.classId=base.classes.some(c=>c.id===s.classId)?s.classId:(base.classes[0]?base.classes[0].id:'');
+    base.cycle=s.cycle===2?2:1;
+  }catch(e){}
+  return base;
+}
+let state=load();
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
+
+function curClass(){return state.classes.find(c=>c.id===state.classId)||state.classes[0];}
+function bucket(clsId,cyc){
+  const g=state.grades[clsId]||(state.grades[clsId]={});
+  return g[cyc]||(g[cyc]={});
+}
+function rec(clsId,cyc,code,create){
+  const b=bucket(clsId,cyc);
+  if(!b[code]&&create) b[code]={};
+  return b[code];
+}
+
+/* ---------- الحساب ---------- */
+const has=v=>v!==''&&v!==null&&v!==undefined&&isFinite(Number(v));
+function compute(r){
+  if(!r||!has(r.e1)||!has(r.e2)||!has(r.aa)) return null;
+  const avg=(Number(r.e1)+Number(r.e2))/2;
+  const t=avg*0.75+Number(r.aa)*0.25;
+  return Math.round(t*100)/100;
+}
+function show(n){
+  const t=Math.round(n*100)/100;
+  return Number.isInteger(t)?String(t):t.toFixed(2).replace(/0$/,'');
+}
+function toLatin(v){
+  return String(v)
+    .replace(/[\u0660-\u0669]/g,d=>String(d.charCodeAt(0)-0x0660))
+    .replace(/[\u06F0-\u06F9]/g,d=>String(d.charCodeAt(0)-0x06F0))
+    .replace(/،/g,'.');
+}
+
+/* ---------- الشريط الجانبي ---------- */
+function renderClasses(){
+  const wrap=$('#classList');
+  wrap.innerHTML='';
+  $('#clsCount').textContent=state.classes.length;
+  state.classes.forEach(c=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='cls'+(c.id===state.classId?' is-on':'');
+    b.dataset.id=c.id;
+    b.innerHTML='<span class="cls-name"></span>'+
+      '<span class="cls-meta"><span>منجز</span><span class="cnt">0</span></span>'+
+      '<span class="mini"><i></i></span>';
+    b.querySelector('.cls-name').textContent=c.name;
+    wrap.appendChild(b);
+  });
+  paintSidebar();
+}
+function paintSidebar(){
+  const cyc=state.cycle;
+  document.querySelectorAll('#classList .cls').forEach(b=>{
+    const c=state.classes.find(x=>x.id===b.dataset.id);
+    if(!c) return;
+    const n=c.students.length;
+    const g=c.students.filter(s=>compute(rec(c.id,cyc,s.code,false))!==null).length;
+    b.querySelector('.cnt').textContent=g+' / '+n;
+    b.querySelector('.mini > i').style.width=(n?Math.round(g/n*100):0)+'%';
+  });
+}
+
+/* ---------- الجدول ---------- */
+function paintRow(tr,r){
+  const t=compute(r);
+  const el=tr.querySelector('.tot');
+  if(t===null){ el.textContent='—'; el.className='tot'; }
+  else { el.textContent=show(t); el.className='tot '+(t>=10?'ok':'ko'); }
+}
+function renderTable(){
+  const cls=curClass();
+  const cyc=state.cycle;
+  applySettings();
+  if(!cls){
+    $('#curClass').textContent='لا توجد أقسام';
+    $('#curMeta').textContent='أضف قسمًا جديدًا من نافذة الإعدادات';
+    $('#tbody').innerHTML='<tr><td colspan="6" class="empty">لا توجد أقسام بعد. أضف قسمًا من الإعدادات.</td></tr>';
+    return;
+  }
+  $('#curClass').textContent=cls.name;
+  $('#curMeta').textContent=cls.students.length+' تلميذًا — '+CYCLE_NAME[cyc]+' — مادة '+state.settings.subject+' — '+state.settings.year;
+  $('#pClass').textContent='القسم: '+cls.name;
+  $('#pCycle').textContent='الدورة: '+CYCLE_NAME[cyc];
+  const tbody=$('#tbody');
+  tbody.innerHTML='';
+  if(!cls.students.length){
+    tbody.innerHTML='<tr><td colspan="6" class="empty">لا يوجد تلاميذ في هذا القسم.</td></tr>';
+    fitPrint(0);
+    return;
+  }
+  const frag=document.createDocumentFragment();
+  cls.students.forEach((s,i)=>{
+    const r=rec(cls.id,cyc,s.code,false)||{};
+    const tr=document.createElement('tr');
+    tr.dataset.code=s.code;
+    tr.innerHTML='<td class="c-num">'+(i+1)+'</td>'+
+      '<td class="c-name"></td>'+
+      '<td class="c-grade"><input class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="—" data-code="'+s.code+'" data-k="e1" aria-label="الفرض الأول"></td>'+
+      '<td class="c-grade"><input class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="—" data-code="'+s.code+'" data-k="e2" aria-label="الفرض الثاني"></td>'+
+      '<td class="c-grade"><input class="num-in" type="text" inputmode="decimal" autocomplete="off" placeholder="—" data-code="'+s.code+'" data-k="aa" aria-label="الأنشطة المندمجة"></td>'+
+      '<td class="c-total"><span class="tot">—</span></td>';
+    tr.querySelector('.c-name').textContent=s.name;
+    FIELDS.forEach(k=>{ if(has(r[k])) tr.querySelector('[data-k="'+k+'"]').value=r[k]; });
+    paintRow(tr,r);
+    frag.appendChild(tr);
+  });
+  tbody.appendChild(frag);
+  fitPrint(cls.students.length);
+}
+
+/* تصغير خط الجدول في الطباعة ليتسع القسم كله في صفحة A4 واحدة */
+function fitPrint(n){
+  document.body.dataset.rows=String(n||0);
+  const root=document.documentElement.style;
+  if(n<=26){ root.setProperty('--pfs','9.4px'); root.setProperty('--ppad','2px 4px'); }
+  else if(n<=34){ root.setProperty('--pfs','8.8px'); root.setProperty('--ppad','1.6px 4px'); }
+  else if(n<=44){ root.setProperty('--pfs','8.2px'); root.setProperty('--ppad','1.2px 4px'); }
+  else if(n<=56){ root.setProperty('--pfs','7.6px'); root.setProperty('--ppad','0.9px 3px'); }
+  else { root.setProperty('--pfs','6.9px'); root.setProperty('--ppad','0.6px 3px'); }
+}
+
+/* ---------- الإحصائيات ---------- */
+function stat(k,v,cls){
+  return '<div class="stat'+(cls?' '+cls:'')+'"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>';
+}
+function renderStats(){
+  const cls=curClass(), cyc=state.cycle;
+  if(!cls){ $('#stats').innerHTML=''; return; }
+  let graded=0,sum=0,max=-1,under=0;
+  cls.students.forEach(s=>{
+    const t=compute(rec(cls.id,cyc,s.code,false));
+    if(t===null) return;
+    graded++; sum+=t;
+    if(t>max) max=t;
+    if(t<10) under++;
+  });
+  const avg=graded?sum/graded:null;
+  $('#stats').innerHTML=
+    stat('عدد التلاميذ',cls.students.length)+
+    stat('المنجزون',graded+' / '+cls.students.length)+
+    stat('معدل القسم',avg===null?'—':show(avg),'good')+
+    stat('أعلى نقطة',max<0?'—':show(max))+
+    stat('أقل من 10',''+under,(under?'bad':''));
+}
+
+/* ---------- التفاعل ---------- */
+function paintTabs(){
+  document.querySelectorAll('#cycleTabs .tab').forEach(b=>{
+    b.classList.toggle('is-on',Number(b.dataset.cycle)===state.cycle);
+  });
+}
+$('#cycleTabs').addEventListener('click',function(e){
+  const b=e.target.closest('[data-cycle]');
+  if(!b) return;
+  state.cycle=Number(b.dataset.cycle)===2?2:1;
+  save(); paintTabs(); renderTable(); renderStats(); paintSidebar();
+});
+$('#classList').addEventListener('click',function(e){
+  const b=e.target.closest('.cls');
+  if(!b) return;
+  state.classId=b.dataset.id;
+  save(); renderClasses(); renderTable(); renderStats();
+});
+
+$('#tbody').addEventListener('input',function(e){
+  const inp=e.target.closest('.num-in');
+  if(!inp) return;
+  const cls=curClass(), cyc=state.cycle;
+  const r=rec(cls.id,cyc,inp.dataset.code,true);
+  const k=inp.dataset.k;
+  const v=toLatin(inp.value).trim();
+  if(v===''){ delete r[k]; inp.classList.remove('is-bad'); }
+  else{
+    const n=Number(v);
+    if(!isFinite(n)){ delete r[k]; inp.classList.remove('is-bad'); }
+    else{
+      r[k]=n;
+      inp.classList.toggle('is-bad',n<0||n>20);
+    }
+  }
+  save();
+  paintRow(inp.closest('tr'),r);
+  renderStats();
+  paintSidebar();
+});
+
+document.addEventListener('focusout',function(e){
+  const inp=e.target.closest?e.target.closest('.num-in'):null;
+  if(!inp) return;
+  const cls=curClass(), cyc=state.cycle;
+  const r=rec(cls.id,cyc,inp.dataset.code,true);
+  const k=inp.dataset.k;
+  let v=toLatin(inp.value).trim();
+  if(v===''){ delete r[k]; inp.value=''; inp.classList.remove('is-bad'); }
+  else{
+    let n=Number(v);
+    if(!isFinite(n)){ delete r[k]; inp.value=''; inp.classList.remove('is-bad'); }
+    else{
+      n=Math.max(0,Math.min(20,n));
+      r[k]=n; inp.value=n; inp.classList.remove('is-bad');
+    }
+  }
+  save();
+  paintRow(inp.closest('tr'),r);
+  renderStats();
+  paintSidebar();
+});
+
+$('#btnPdf').addEventListener('click',function(){
+  $('#pDate').textContent='التاريخ: '+new Date().toLocaleDateString('ar-MA');
+  window.print();
+});
+
+/* ---------- الترويسة ---------- */
+function applySettings(){
+  const s=state.settings||normSettings(null);
+  const subj=s.subject||'—';
+  $('#brandSub').textContent='مادة '+subj+' — فروض المراقبة المستمرة';
+  $('#pLine1').textContent=s.line1||'';
+  $('#pLine2').textContent=[s.line2,s.school].filter(Boolean).join(' — ');
+  $('#pTitle').textContent='تنقيط فروض المراقبة المستمرة — مادة '+subj;
+  $('#pYear').textContent='الموسم الدراسي: '+(s.year||'—');
+  $('#pTeacher').textContent='الأستاذ(ة): '+(s.teacher||'—');
+  $('#pDate').textContent='التاريخ: '+new Date().toLocaleDateString('ar-MA');
+  $('#pSign').textContent='الأستاذ(ة): '+(s.teacher||'—');
+  document.title='تنقيط فروض المراقبة المستمرة — مادة '+subj;
+}
+
+/* ---------- التشغيل ---------- */
+renderClasses();
+renderTable();
+renderStats();
+
+window.philoApp={
+  read:function(){ return JSON.parse(JSON.stringify(state)); },
+  apply:function(fn){
+    try{ fn(state); }catch(e){ console.error(e); }
+    save(); paintTabs(); renderClasses(); renderTable(); renderStats();
+  }
+};
+})();
+</script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const API=window.philoApp;
+if(!API) return;
+const DEFAULT={
+  subject:'الفلسفة', year:'2026/2027',
+  line1:'المملكة المغربية — وزارة التربية الوطنية والتعليم الأولي والرياضة',
+  line2:'الأكاديمية الجهوية للتربية والتكوين — المديرية الإقليمية',
+  school:'الثانوية التأهيلية', teacher:'رشيد ابعوض'
+};
+const HEAD=[['subject','#sSubject'],['year','#sYear'],['line1','#sLine1'],['line2','#sLine2'],['school','#sSchool'],['teacher','#sTeacher']];
+const dlg=$('#dlg');
+function show(){ try{ dlg.showModal(); }catch(e){ dlg.setAttribute('open',''); } }
+function hide(){ try{ if(dlg.open) dlg.close(); }catch(e){} dlg.removeAttribute('open'); }
+function fillHead(){
+  const s=API.read().settings||{};
+  HEAD.forEach(p=>{ const el=$(p[1]); if(el) el.value=(typeof s[p[0]]==='string')?s[p[0]]:''; });
+}
+function gradedCount(st,id){
+  const g=st.grades&&st.grades[id];
+  if(!g) return 0;
+  let n=0;
+  Object.keys(g).forEach(cyc=>{
+    const m=g[cyc]||{};
+    Object.keys(m).forEach(code=>{
+      const r=m[code]||{};
+      if(r.e1!==undefined&&r.e2!==undefined&&r.aa!==undefined) n++;
+    });
+  });
+  return n;
+}
+function renderMng(){
+  const st=API.read();
+  const wrap=$('#mngList');
+  wrap.innerHTML='';
+  if(!st.classes.length){ wrap.innerHTML='<div class="hint">لا توجد أقسام حاليًا.</div>'; return; }
+  st.classes.forEach(c=>{
+    const row=document.createElement('div');
+    row.className='mng';
+    row.innerHTML='<b></b><span class="cnt"></span><button class="btn danger" type="button">حذف</button>';
+    row.querySelector('b').textContent=c.name;
+    row.querySelector('.cnt').textContent=c.students.length+' تلميذًا';
+    row.querySelector('button').addEventListener('click',function(){ removeClass(c); });
+    wrap.appendChild(row);
+  });
+}
+function removeClass(c){
+  const st=API.read();
+  const g=gradedCount(st,c.id);
+  if(!window.confirm('حذف القسم «'+c.name+'» رفقة كل نقط فروضه؟'+(g?'\nعدد النقط المحذوفة: '+g:''))) return;
+  API.apply(s=>{
+    s.classes=s.classes.filter(x=>x.id!==c.id);
+    if(s.grades) delete s.grades[c.id];
+    if(s.classId===c.id) s.classId=s.classes.length?s.classes[0].id:'';
+  });
+  renderMng();
+}
+function parseStudents(text){
+  const seen={}, out=[];
+  String(text).split(/\r?\n/).forEach(function(line){
+    const raw=line.trim();
+    if(!raw) return;
+    const cells=raw.split(/[\t;|,\u060C]/).map(x=>x.trim());
+    let code='', name='', dob='';
+    if(cells.length>=3){ code=cells[0]; name=cells[1]; dob=cells[2]; }
+    else if(cells.length===2){ code=cells[0]; name=cells[1]; }
+    else { name=cells[0]; }
+    if(!name) return;
+    if(/^(رقم التلميذ|الرقم|رقم)(\s|$)/.test(name) && !dob) return;
+    let finalCode=code;
+    if(!finalCode || seen[finalCode]){
+      let n=out.length+1;
+      finalCode='S'+n+'-'+Math.random().toString(36).slice(2,7);
+      while(seen[finalCode]){ n++; finalCode='S'+n+'-'+Math.random().toString(36).slice(2,7); }
+    }
+    seen[finalCode]=1;
+    out.push({code:finalCode,name:name,dob:dob});
+  });
+  return out;
+}
+function addClass(){
+  const name=$('#newName').value.trim();
+  const students=parseStudents($('#newStudents').value);
+  if(!name){ alert('اكتب اسم القسم.'); return; }
+  if(!students.length){ alert('أضف تلميذًا واحدًا على الأقل في اللائحة.'); return; }
+  const id='c'+Date.now().toString(36);
+  API.apply(s=>{
+    s.classes.push({id:id,name:name,students:students});
+    if(!s.classId) s.classId=id;
+  });
+  $('#newName').value='';
+  $('#newStudents').value='';
+  renderMng();
+}
+$('#btnSet').addEventListener('click',function(){ fillHead(); renderMng(); show(); });
+$('#dlgX').addEventListener('click',hide);
+document.querySelectorAll('.dt').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.dt').forEach(x=>x.classList.toggle('is-on',x===b));
+    document.querySelectorAll('.dlg-body [data-sec]').forEach(function(s){ s.hidden=(s.dataset.sec!==b.dataset.tab); });
+  });
+});
+$('#saveHead').addEventListener('click',function(){
+  const next={};
+  HEAD.forEach(p=>{ next[p[0]]=($(p[1]).value||'').trim(); });
+  if(!next.subject){ alert('اكتب اسم المادة.'); return; }
+  API.apply(s=>{ s.settings=Object.assign({},DEFAULT,s.settings||{},next); });
+  hide();
+});
+$('#resetHead').addEventListener('click',function(){
+  HEAD.forEach(p=>{ $(p[1]).value=DEFAULT[p[0]]; });
+});
+$('#addCls').addEventListener('click',addClass);
+$('#pickFile').addEventListener('click',function(){ $('#newFile').click(); });
+$('#newFile').addEventListener('change',function(e){
+  const f=e.target.files&&e.target.files[0];
+  if(!f) return;
+  const r=new FileReader();
+  r.onload=function(){ $('#newStudents').value=String(r.result||''); };
+  try{ r.readAsText(f,'utf-8'); }catch(err){ alert('تعذر قراءة الملف.'); }
+  e.target.value='';
+});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التنقيط الأسبوعي — مادة الفلسفة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f7f9;--surface:#fff;--ink:#14212b;--muted:#6b7b8a;
+  --brand:#0f766e;--brand-dark:#115e59;--brand-soft:#e6f4f1;
+  --danger:#dc2626;--danger-soft:#fdeceb;--line:#e3e8ee;
+  --radius:14px;--shadow:0 1px 2px rgba(20,33,43,.06),0 8px 24px rgba(20,33,43,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
+button{font-family:inherit}
+h1,h2,h3,h4{margin:0}
+.app-header{background:linear-gradient(135deg,var(--brand-dark),var(--brand));color:#fff;padding:12px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;margin-inline-end:auto}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:800;font-size:19px;border:1px solid rgba(255,255,255,.28)}
+.brand-title{font-weight:800;font-size:16.5px}
+.brand-sub{font-size:12.5px;opacity:.85}
+.hdr-meta{display:flex;gap:10px;font-size:12.5px;opacity:.9;flex-wrap:wrap}
+.hdr-meta span{background:rgba(255,255,255,.12);padding:4px 10px;border-radius:999px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 14px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer;transition:.13s}
+.btn:hover{background:#f0f4f6}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-light{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3);color:#fff}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn-danger:hover{background:#b91c1c}
+.fld textarea{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13.5px;font-family:inherit;background:#fff;color:var(--ink);min-width:150px;resize:vertical}
+.cls-table{width:100%;border-collapse:collapse;font-size:13px}
+.cls-table th,.cls-table td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:start}
+.cls-table th{background:#f1f5f7;font-weight:800;color:#40525f}
+.mini-actions{display:flex;gap:6px;flex-wrap:wrap}
+.mini-actions .btn{padding:4px 9px;font-size:12px}
+.tabbar{display:flex;gap:8px;padding:12px 22px 0;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid transparent;color:var(--muted);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px}
+.tab:hover{background:#eaeff3;color:var(--ink)}
+.tab.active{background:var(--surface);color:var(--brand);box-shadow:var(--shadow);border-color:var(--line)}
+main{max-width:1280px;margin:0 auto;padding:16px 20px 50px}
+.view{display:flex;flex-direction:column;gap:14px}
+.hidden{display:none!important}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:12px;font-weight:700;color:var(--muted)}
+.fld select,.fld input{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;background:#fff;color:var(--ink);min-width:150px}
+.seg{display:inline-flex;background:#eef2f5;border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:8px 15px;border-radius:9px;font-weight:800;font-size:13.5px;cursor:pointer;color:#4b5b68}
+.seg button.on{background:#fff;box-shadow:var(--shadow);color:var(--brand)}
+.seg button.on.danger{color:var(--danger);background:#fff}
+.mode-hint{font-size:12.5px;color:var(--muted)}
+.grid-scroll{overflow:auto;max-height:calc(100vh - 260px);border:1px solid var(--line);border-radius:12px;background:#fff}
+.pt-table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-size:12.5px}
+.pt-table th,.pt-table td{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);padding:0;text-align:center}
+.pt-table thead th{background:#edf4f2;color:#115e59;font-weight:800;padding:4px 3px;position:sticky;top:0;z-index:2;white-space:nowrap}
+.pt-table thead tr.m-row th{background:#dfeeea;z-index:3}
+.pt-table thead tr.w-row th{top:31px;z-index:2;font-size:10px}
+.pt-table th.mon{font-size:12.5px;letter-spacing:.2px;border-inline-start:2px solid #b9d3cd}
+.pt-table .wk b{display:block;font-size:11px}
+.pt-table .wk span{display:block;font-size:9.5px;color:#6b7b8a;font-weight:600}
+.sticky-name{position:sticky;inset-inline-start:0;z-index:4;background:#fff;text-align:start!important;padding:5px 10px!important;min-width:196px;max-width:240px;box-shadow:-6px 0 8px -6px rgba(20,33,43,.16);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-table thead .sticky-name{background:#dfeeea;z-index:6}
+.sticky-total{position:sticky;inset-inline-end:0;z-index:4;background:#f4f8f7;font-weight:800;min-width:56px;color:#115e59}
+.pt-table thead .sticky-total{z-index:6;background:#dfeeea}
+.rn{display:inline-block;min-width:20px;margin-inline-end:5px;color:#8a99a6;font-size:11px;font-weight:700}
+.cell{cursor:pointer;min-width:34px;height:27px;font-weight:800;font-size:12.5px;user-select:none;transition:background .1s}
+.cell:hover{box-shadow:inset 0 0 0 2px var(--brand)}
+.cell.pos{background:#e7f6ee;color:#0b7a44}
+.cell.neg{background:#fdeceb;color:#c0261f}
+.pt-table tfoot td{background:#f7faf9;font-weight:800;padding:5px 3px;color:#37474f}
+.pt-table tbody tr:hover .sticky-name{background:#f4f8f6}
+.pt-table tbody td.row-total{background:#f7faf9;font-weight:800}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-inline-end:4px}
+.lg-pos{background:#e7f6ee;border:1px solid #bfe6cf}
+.lg-neg{background:#fdeceb;border:1px solid #f5c6c3}
+.undo-btn[disabled]{opacity:.45;cursor:not-allowed}
+.toast{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);background:#14212b;color:#fff;padding:10px 18px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.show{opacity:1}
+dialog{border:0;padding:0;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.3);max-width:560px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(12,26,34,.45)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.modal-head h3{font-size:16px}
+.icon-btn{border:0;background:#f0f4f6;width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:14px}
+.modal-body{padding:16px;display:flex;flex-direction:column;gap:10px}
+.modal-foot{padding:12px 16px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+.empty{padding:50px;text-align:center;color:var(--muted)}
+.sheet-wrap{display:flex;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:1120px;padding:24px 28px 20px;border-radius:10px;box-shadow:0 2px 6px rgba(20,33,43,.08),0 18px 40px rgba(20,33,43,.08);color:#101820;font-family:'Cairo','Segoe UI',Tahoma,sans-serif}
+.sheet.landscape{max-width:1180px}
+.sheet-top{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:14px;align-items:start;margin-bottom:12px}
+.sheet-head-left{text-align:start;font-size:11pt;line-height:1.75}
+.sheet-head-right{text-align:end;font-size:11pt;line-height:1.75}
+.sheet-kingdom{font-weight:800;font-size:11.5pt}
+.sheet-school{font-weight:700}
+.sheet-head-center{text-align:center}
+.sheet-subject{font-size:10.5pt;color:#3d4c58}
+.sheet-title{font-family:'Amiri','Cairo',serif;font-size:18pt;font-weight:700;margin:2px 0 4px;border-bottom:2px solid #0f766e;display:inline-block;padding:0 14px 3px}
+.sheet-year{font-size:10pt;color:#4b5b68}
+.rep-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9.4pt}
+.rep-table th,.rep-table td{border:1px solid #c8d3d8;padding:3px 4px;text-align:center}
+.rep-table thead th{background:#eef4f3;color:#115e59;font-weight:700}
+.rep-table .name{text-align:start;font-weight:600}
+.rep-table td.pt-pos{color:#0b7a44;font-weight:700}
+.rep-table td.pt-neg{color:#c0261f;font-weight:700}
+.rep-table td.total{font-weight:800;background:#f6faf9}
+.rep-table tfoot td{background:#eef4f3;font-weight:800}
+.rep-table.compact{font-size:8.4pt}
+.sheet-foot{display:flex;gap:24px;align-items:flex-start;margin-top:14px}
+.sheet-stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:10pt;flex:1}
+.sheet-stats b{color:#0f766e}
+.sheet-note{font-size:10pt;margin-top:5px;flex-basis:100%}
+.sheet-sign{text-align:center;min-width:180px}
+.sign-label{font-size:10.5pt;font-weight:700;margin-bottom:30px}
+.sign-name{font-size:10pt;color:#4b5b58;border-top:1px dashed #7d8b95;padding-top:4px;margin-top:22px}
+.sheet-empty{padding:40px;text-align:center;color:#6b7b8a;font-size:12pt}
+#print-area{display:none}
+@page portraitPage{size:A4 portrait;margin:12mm}
+@page landscapePage{size:A4 landscape;margin:8mm}
+.sheet.is-portrait{page:portraitPage}
+.sheet.is-landscape{page:landscapePage}
+@media print{
+  html,body{background:#fff;font-size:12px}
+  .app-header,.tabbar,main,.toast,dialog{display:none!important}
+  #print-area{display:block}
+  .sheet{box-shadow:none;border-radius:0;max-width:none;width:auto;padding:0}
+  .rep-table{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tr,td,th{page-break-inside:avoid}
+  thead{display:table-header-group}
+}
+@media (max-width:860px){
+  .sheet-top{grid-template-columns:1fr;text-align:center}
+  .sheet-head-right,.sheet-head-left{text-align:center}
+  main{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<header class="app-header no-print">
+  <div class="brand">
+    <div class="brand-mark">+</div>
+    <div>
+      <div class="brand-title">التنقيط الأسبوعي</div>
+      <div class="brand-sub" id="hdr-sub">مادة الفلسفة</div>
+    </div>
+  </div>
+  <div class="hdr-meta">
+    <span id="hdr-school"></span>
+    <span id="hdr-year"></span>
+  </div>
+  <button class="btn btn-light" data-act="classes">🗂️ الأقسام</button>
+  <button class="btn btn-light" data-act="delete-data">🗑️ حذف البيانات</button>
+  <button class="btn btn-light" data-act="settings">⚙️ الإعدادات</button>
+</header>
+
+<nav class="tabbar no-print">
+  <button class="tab" data-act="tab" data-tab="grid">📊 شبكة التنقيط</button>
+  <button class="tab" data-act="tab" data-tab="print">🖨️ التصدير و PDF</button>
+</nav>
+
+<main>
+  <section id="view-grid" class="view"></section>
+  <section id="view-print" class="view hidden"></section>
+</main>
+
+<dialog id="modal">
+  <div class="modal-head">
+    <h3 id="modal-title"></h3>
+    <button class="icon-btn" data-act="close-modal" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="modal-body" id="modal-body"></div>
+  <div class="modal-foot" id="modal-foot"></div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+<div id="print-area"></div>
+
+<script>
+/* الأقسام المستخرجة من ملف Classes.xlsx — يمكن حذفها أو تعديلها من داخل التطبيق */
+const SEED = [
+  {
+    name: "الأولى باك علوم إنسانية 1",
+    students: [
+      ["D131716727","بويحيا عبد الصمد","08/04/2006"],
+      ["D134810770","السكني عبد الرحمان","17/07/2007"],
+      ["D135667132","أيت لخلفت محمد","30/01/2008"],
+      ["D137793765","حلسهل زينب","08/01/2008"],
+      ["D137838468","الهاجير رضا","23/06/2006"],
+      ["D142044429","خلطنت حنان","28/11/2007"],
+      ["D143105610","اهني هدى","16/01/2009"],
+      ["D143151470","أيت الدرحم كوثر","25/12/2008"],
+      ["D148081376","وعزو غزلان","20/04/2008"],
+      ["D148151715","الفاطمي خديجة","08/09/2008"],
+      ["D150067947","زينوف محمد رضى","24/03/2009"],
+      ["D152044993","اورئص محمد","25/10/2009"],
+      ["D154048024","اكسران نور الدين","13/06/2009"],
+      ["D156063257","السعيدي أنس","02/05/2009"],
+      ["D156067857","حمير زينب","09/07/2009"],
+      ["D157001213","ايت بوجمع سليمان","27/12/2009"],
+      ["D157001221","اوفقير محمد","24/11/2009"],
+      ["D157059797","أوغي صلاح الدين","26/11/2009"],
+      ["D159045039","الموكن اسماعيل","19/05/2009"],
+      ["D159067874","الفحلي كوثر","07/06/2009"],
+      ["D165000206","الباهي زكرياء","26/10/2009"],
+      ["R162007352","اخراز اكرام","28/06/2010"],
+      ["R162049384","اللطيف مبارك","01/10/2010"],
+      ["R163048434","الزهري رضى","09/06/2010"],
+      ["R164028753","رحال كوثر","06/03/2011"],
+      ["R164032985","الفهيم حياة","12/11/2010"],
+      ["R164037770","صغير حكيمة","29/01/2011"],
+      ["R164049470","ايت هرو اسماء","09/03/2010"],
+      ["R166007397","امزيل الهام","28/05/2010"],
+      ["R167037814","القورات عمر","03/07/2010"],
+      ["R167052197","أوسعيد حنان","04/06/2010"],
+      ["R168048416","المناني ابراهيم","31/10/2010"]
+    ]
+  },
+  {
+    name: "الأولى باك علوم إنسانية 3",
+    students: [
+      ["D138779567","نايت بوادار هشام","25/07/2007"],
+      ["D155075632","ناي خديجة","09/03/2009"],
+      ["D157001232","ايت سي سعيد ابوبكر","22/09/2009"],
+      ["D157044971","نايت بوادار موراد","04/10/2009"],
+      ["D158056076","ايت الفقير معاذ","23/03/2009"],
+      ["D159067899","أقرعوش ياسين","11/07/2009"],
+      ["D163000153","ايت بوزيد سهام","12/08/2009"],
+      ["G140103896","أتبوط معاد","29/05/2008"],
+      ["G163011515","محتفيظ زينب","07/01/2010"],
+      ["J162003745","هزو فاطمة","10/03/2010"],
+      ["R160033001","اشعوفي مروة","12/10/2010"],
+      ["R160033004","مولاتاي هاجر","21/12/2010"],
+      ["R160036624","بوعلام سعيدة","17/11/2010"],
+      ["R160051570","اوبلا خديجة","19/04/2010"],
+      ["R161028668","بوشوافة نادية","22/05/2010"],
+      ["R161033025","لمنارة فاطمة الزهراء","02/04/2011"],
+      ["R161049689","بوشوافة خديجة","27/05/2010"],
+      ["R162007339","ايت وكريم فاطمة الزهراء","10/12/2010"],
+      ["R162007351","لمريس سلمى","19/03/2011"],
+      ["R162029523","بلعريبي سميرة","15/07/2010"],
+      ["R162049373","باعزيز محمد","11/08/2010"],
+      ["R163011649","ايت الحاج محند لطيفة","12/01/2010"],
+      ["R163028667","المويم هجر","08/03/2010"],
+      ["R163028686","علا عبدالاله","15/10/2010"],
+      ["R164036647","باهي انور","17/06/2010"],
+      ["R164048385","ابنكسار أسامة","22/09/2010"],
+      ["R164052190","المرسلي سميرة","11/02/2010"],
+      ["R165028424","هني ميلودة","28/02/2010"],
+      ["R165028664","الغمري اية","26/12/2010"],
+      ["R166007384","انكمار منال","09/03/2010"],
+      ["R166036678","الغمري كوثر","29/03/2011"],
+      ["R167056036","عيبي حذيفة","12/01/2010"],
+      ["R168028782","السالمي سكينة","28/08/2010"],
+      ["R168049391","أكزوا معاد","01/08/2010"],
+      ["R168052200","الحمري ملاك","16/07/2010"],
+      ["R168052205","نايت تكوشت هجر","01/06/2011"]
+    ]
+  },
+  {
+    name: "الأولى باك علوم إنسانية 4",
+    students: [
+      ["D132495644","الحسني المهدي","26/03/2008"],
+      ["D133495663","نبيه محمد","21/02/2008"],
+      ["D133871397","لواح زكريا","22/12/2005"],
+      ["D136854351","بوشنتوف محمد","06/10/2006"],
+      ["D137245583","زكار عبدالله","15/02/2007"],
+      ["D141151693","أقرعوش حسن","28/02/2009"],
+      ["D142044382","بوكريم أبو بكر","17/07/2007"],
+      ["D142044437","بوعلام خديجة","22/11/2007"],
+      ["D142127668","الزاو عبد الباسط","06/10/2008"],
+      ["D143085700","ايت الحاج على محمد","04/09/2008"],
+      ["D143092638","ايت بوجمع حمزة","21/10/2006"],
+      ["D145151468","صغير محمد","04/10/2008"],
+      ["D148077245","عطلاش فاطمة","16/02/2009"],
+      ["D150066425","الحمري جهان","08/02/2009"],
+      ["D152045017","ايت تمسك مروان","31/08/2009"],
+      ["D154001272","الحرش حفصة","02/11/2010"],
+      ["D154001278","الشرعي محمد","13/11/2009"],
+      ["D155060053","بوشفر وئام","16/03/2010"],
+      ["D155067824","الحياني علي","17/09/2009"],
+      ["D155079026","عميرا خديجة","20/12/2009"],
+      ["D156046122","الحياني اسماء","26/05/2009"],
+      ["D158048953","الباز عمر","07/04/2008"],
+      ["D158059780","الكرماط الحبيب","06/01/2009"],
+      ["D159067885","اكزوا ادم","06/06/2009"],
+      ["R161007408","الحرش اسماء","16/10/2010"],
+      ["R162007350","ايت سي سعيد آية","30/03/2010"],
+      ["R163028418","الكعوش مريم","22/02/2011"],
+      ["R164036742","اعلا فاطمة الزهراء","24/06/2010"],
+      ["R164037768","بوشطرت مريم","10/09/2010"],
+      ["R164048389","لرجام فاطمة الزهراء","25/05/2010"],
+      ["R165020791","ايت عمران نهيلة","10/06/2010"],
+      ["R165052193","أفركلا سهام","08/09/2010"],
+      ["R166007387","الحيداوي ايمن","28/08/2010"],
+      ["R166050504","ايت وحمو فاطمة","07/03/2010"],
+      ["R168024134","بواملالن يوسف","25/11/2009"]
+    ]
+  },
+  {
+    name: "الثانية باك علوم إنسانية 3",
+    students: [
+      ["D133495666","المسيوي مروان","19/04/2007"],
+      ["D135415167","ستيتو محمد","22/08/2006"],
+      ["D138838453","حجباني مبارك","28/08/2007"],
+      ["D143073915","ايت السات ايمان","11/11/2008"],
+      ["D143077159","افلاح اية","16/07/2008"],
+      ["D143150653","غنام مريم","27/09/2008"],
+      ["D145122542","بوشفر هجر","04/02/2008"],
+      ["D147037805","الشهوب امين","12/02/2007"],
+      ["D147048853","أكزو فاطمة الزهراء","14/01/2008"],
+      ["D148150579","سعدوني هبة","09/02/2008"],
+      ["D148150581","أبو عنان يحيى","14/08/2008"],
+      ["D148151717","ستي سلمان","24/03/2009"],
+      ["D149073873","ايت محمد سعيدة","23/09/2008"],
+      ["D149117869","المرابط اسامة","02/10/2009"],
+      ["D149137972","ناصر أيوب","25/09/2008"],
+      ["D149150588","بوفكارة محمد امين","23/07/2008"],
+      ["D149151738","زينو اسماء","01/11/2008"],
+      ["D150066432","ايت لحسن أحمو فاطمة الزهراء","28/08/2009"],
+      ["D152060224","ايت العرب اسامة","26/12/2009"],
+      ["D152063233","علا فاطمة الزهراء","14/12/2009"],
+      ["D153001296","لهبوب دعاء","05/07/2009"],
+      ["D153059794","زموم محمد","05/09/2009"],
+      ["D153066366","الصلابي صفاء","25/09/2009"],
+      ["D154001254","اد لحسن سارة","13/12/2009"],
+      ["D154001255","نايت مبارك حسناء","28/12/2009"],
+      ["D154059631","العراج خديجة","11/03/2009"],
+      ["D154059704","بوكريم سكينة","08/09/2009"],
+      ["D154060231","الكابي ابتسام","13/08/2009"],
+      ["D154060232","الكابي حياة","19/08/2009"],
+      ["D154063223","علا مروة","21/07/2009"],
+      ["D155044275","المناري الحسين","11/03/2009"],
+      ["D155062380","ايت سعيد القاضي فاطمة","17/03/2010"],
+      ["D158042472","المودن كوثر","17/06/2009"]
+    ]
+  },
+  {
+    name: "الثانية باك علوم إنسانية 4",
+    students: [
+      ["D130415161","الكليتة عبد السلام","27/07/2006"],
+      ["D132259349","ايت محند الهام","22/02/2007"],
+      ["D134494166","بوعلام حمزة","12/12/2007"],
+      ["D135266623","العكداوي اسماء","30/08/2004"],
+      ["D135494122","لفردي الياس","31/03/2008"],
+      ["D136495656","الزياني فاطمة الزهراء","20/06/2007"],
+      ["D136600117","موسي هشام","08/05/2007"],
+      ["D136794699","الحمري محمد","28/01/2006"],
+      ["D137259380","الأمين ابراهيم","11/07/2006"],
+      ["D137767690","عوفير عمر","23/06/2007"],
+      ["D138767643","بوقف حمزة","22/06/2007"],
+      ["D140037779","زينوف خديجة","09/08/2007"],
+      ["D143086944","نايت اوبلا حسناء","02/12/2009"],
+      ["D143151472","الشهوب هجر","07/03/2008"],
+      ["D145044454","العيشي مريم","29/11/2007"],
+      ["D145073908","اوفقير صفاء","02/12/2009"],
+      ["D145073914","ايت مندو سعيدة","09/03/2008"],
+      ["D145122629","بخاسهم فاطمة الزهراء","02/01/2009"],
+      ["D146073901","مازوز أنور","01/09/2009"],
+      ["D147122536","نعمان ميلود","15/03/2009"],
+      ["D152060227","ضوبيل ربيع","24/03/2010"],
+      ["D152067956","النادري آدم","16/09/2009"],
+      ["D153066353","النشاط ابراهيم","16/07/2009"],
+      ["D154001249","لمصيوي شيماء","09/09/2009"],
+      ["D154066329","امدلو هبة","28/06/2009"],
+      ["D156001244","فرك اميمة","09/07/2009"],
+      ["D156058999","الضونج هبة","01/01/2010"],
+      ["D157001217","توالي ايمن","14/08/2009"],
+      ["D157061419","ايت مبارك محمد","29/09/2009"],
+      ["D158060035","نعمان اسماء","07/04/2009"]
+    ]
+  },
+  {
+    name: "الثانية باك علوم فيزيائية 3",
+    students: [
+      ["D133495670","حيدة سلوى","29/07/2007"],
+      ["D135692326","القويبع إيمان","21/12/2007"],
+      ["D136854350","بوشنتوف عماد","02/03/2007"],
+      ["D140048815","ارحة زكرياء","14/11/2007"],
+      ["D142037792","بنسعيد فاطمة الزهراء","30/07/2007"],
+      ["D142073895","افرهان احمد","22/03/2009"],
+      ["D142151484","شاكر خولة","07/07/2008"],
+      ["D142151703","بوالباروض مريم","26/10/2008"],
+      ["D144073947","ايت الكريف محمد عماد","01/02/2009"],
+      ["D144076291","ايت بلا سميرة","22/06/2008"],
+      ["D144089910","مرسيس سعد","28/07/2008"],
+      ["D144148465","الغربي أشرف","12/03/2008"],
+      ["D145044451","امحمدي نسرين","18/08/2007"],
+      ["D146037791","بوشطرت عبد الرحمان","17/01/2008"],
+      ["D146044458","زاكي أيوب","13/01/2008"],
+      ["D147073890","بنزروال حنان","01/10/2009"],
+      ["D149073877","اوبلا حسناء","07/06/2008"],
+      ["D149151725","البستان سهام","06/08/2008"],
+      ["D150059696","اوعلا غزلان","04/11/2009"],
+      ["D150067925","شهاب شيماء","19/10/2009"],
+      ["D151067914","العجالي هناء","01/11/2010"],
+      ["D151067922","العمري فاطمة الزهراء","09/01/2009"],
+      ["D152067937","عابدي زكرياء","28/02/2010"],
+      ["D153001312","ايت عبد الكريم مريم","08/08/2009"],
+      ["D153066371","اومادي عبد الغني","14/08/2009"],
+      ["D153066372","اومادي اسية","21/07/2009"],
+      ["D153066387","الزرير وديع","27/05/2009"],
+      ["D154001256","زوماق سلمى","21/06/2009"],
+      ["D154001257","ايت الكريف ابتسام","10/04/2009"],
+      ["D154059733","أيت اصغير صفية","11/05/2009"],
+      ["D154066339","الشلاوش يوسف","26/08/2009"],
+      ["D154066340","البرنوسي سهام","29/08/2009"],
+      ["D155067875","بوشنتوف هبة","08/04/2009"],
+      ["D156001241","اكروش ايمان","24/04/2009"],
+      ["D156075631","الشهوب حليمة","21/01/2010"],
+      ["D159056072","ايت عثمان هبة","09/05/2009"],
+      ["D159067817","زاكي نزهة","11/05/2009"],
+      ["D167000168","امجاض نعيمة","25/09/2009"]
+    ]
+  }
+];
+
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var LS = 'philo_points_v1';
+  var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي', 'يونيو', 'يوليوز', 'غشت', 'شتنبر', 'أكتوبر', 'نونبر', 'دجنبر'];
+
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function ymd(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+  function parseISO(s) { return new Date(s + 'T00:00:00'); }
+  function addDays(d, n) { var c = new Date(d.getTime()); c.setDate(c.getDate() + n); return c; }
+  function mondayOf(d) { var c = new Date(d.getTime()); c.setDate(c.getDate() - (c.getDay() === 0 ? 6 : c.getDay() - 1)); c.setHours(0, 0, 0, 0); return c; }
+  function fmtDate(iso) { return iso ? iso.split('-').reverse().join('/') : ''; }
+  function fmtDM(iso) { return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : ''; }
+  function monthLabel(key, short) {
+    var p = key.split('-'), m = parseInt(p[1], 10);
+    return (short ? AR_MONTHS[m - 1] : 'شهر ' + AR_MONTHS[m - 1]) + ' ' + p[0];
+  }
+  function academicYear() {
+    var d = new Date(), y = d.getFullYear(), m = d.getMonth() + 1;
+    return m >= 8 ? y + '/' + (y + 1) : (y - 1) + '/' + y;
+  }
+
+  /* ================= classes ================= */
+  function seedClasses() {
+    return SEED.map(function (c, i) {
+      return {
+        id: 'c' + (i + 1),
+        name: c.name,
+        students: c.students.map(function (s) { return { id: s[0], name: s[1], birth: s[2] }; })
+      };
+    });
+  }
+
+  /* ================= state ================= */
+  var state;
+  var undoStack = [];
+
+  function defaultState() {
+    var classes = seedClasses();
+    return {
+      settings: {
+        teacher: '',
+        school: '',
+        subject: 'الفلسفة',
+        year: academicYear()
+      },
+      classes: classes,
+      scores: {},
+      ui: {
+        tab: 'grid',
+        classId: classes.length ? classes[0].id : '',
+        mode: 'add',
+        kind: 'week',
+        week: '',
+        month: '',
+        hideZero: false,
+        note: ''
+      }
+    };
+  }
+
+  function loadState() {
+    var s = null;
+    try {
+      var raw = localStorage.getItem(LS);
+      if (raw) s = JSON.parse(raw);
+    } catch (e) { s = null; }
+    var d = defaultState();
+    if (!s || typeof s !== 'object') s = d;
+    s.settings = Object.assign(d.settings, s.settings || {});
+    if (!Array.isArray(s.classes)) s.classes = d.classes;
+    s.scores = (s.scores && typeof s.scores === 'object') ? s.scores : {};
+    s.ui = Object.assign(d.ui, s.ui || {});
+    if (!s.classes.some(function (c) { return c.id === s.ui.classId; })) s.ui.classId = s.classes.length ? s.classes[0].id : '';
+    state = s;
+  }
+
+  function save() {
+    try { localStorage.setItem(LS, JSON.stringify(state)); }
+    catch (e) { toast('تعذر حفظ البيانات في المتصفح'); }
+  }
+
+  function getClass(id) {
+    return state.classes.filter(function (c) { return c.id === id; })[0];
+  }
+
+  function uid(p) {
+    return (p || 'x') + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function splitRow(line) {
+    return String(line).split(/\t|;|,/).map(function (s) { return s.trim(); });
+  }
+
+  function parseStudentsText(text) {
+    return String(text || '').split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean)
+      .map(function (line) {
+        var p = splitRow(line);
+        if (p.length === 1) return { id: uid('s'), name: p[0], birth: '' };
+        if (p.length === 2) return { id: p[0] || uid('s'), name: p[1], birth: '' };
+        return { id: p[0] || uid('s'), name: p[1], birth: p[2] || '' };
+      })
+      .filter(function (s) { return s.name; });
+  }
+
+  var editingClassId = null;
+
+  function openClasses() {
+    var body =
+      '<p class="hint">هذه الأقسام خاصة بهذا الملف وتحفظ في هذا المتصفح، ولا ترتبط بتطبيق الغياب. يمكنك الإضافة والتعديل والحذف والاستيراد.</p>' +
+      '<div class="row" style="gap:8px">' +
+        '<button class="btn btn-primary" data-act="class-new">➕ قسم جديد</button>' +
+        '<button class="btn" data-act="class-import">📥 استيراد أقسام</button>' +
+      '</div>' +
+      (state.classes.length
+        ? '<table class="cls-table"><thead><tr><th>القسم</th><th>عدد التلاميذ</th><th>إجراءات</th></tr></thead><tbody>' +
+          state.classes.map(function (c) {
+            return '<tr><td><b>' + esc(c.name) + '</b></td><td>' + c.students.length + '</td>' +
+              '<td><div class="mini-actions">' +
+                '<button class="btn" data-act="class-edit" data-id="' + esc(c.id) + '">تعديل</button>' +
+                '<button class="btn btn-danger" data-act="class-del" data-id="' + esc(c.id) + '">حذف</button>' +
+              '</div></td></tr>';
+          }).join('') + '</tbody></table>'
+        : '<p class="hint">لا توجد أقسام بعد؛ أضف قسمًا أو استورد قائمة.</p>');
+    openModal('إدارة الأقسام', body, '<button class="btn" data-act="close-modal">إغلاق</button>');
+  }
+
+  function openClassForm(classId) {
+    var c = classId ? getClass(classId) : null;
+    editingClassId = c ? c.id : null;
+    var body =
+      '<div class="fld"><label for="cf-name">اسم القسم</label>' +
+        '<input id="cf-name" value="' + esc(c ? c.name : '') + '" placeholder="مثال: 2 باك علوم 1"></div>' +
+      '<div class="fld"><label for="cf-students">التلاميذ — كل تلميذ في سطر: رقم التلميذ، الاسم الكامل، تاريخ الازدياد</label>' +
+        '<textarea id="cf-students" rows="9" placeholder="D167000168, امجاض نعيمة, 25/09/2009"></textarea></div>' +
+      '<p class="hint">يمكنك لصق القائمة مباشرة من Excel. الفاصلة أو الفاصلة المنقوطة أو Tab كلها مقبولة.</p>';
+    openModal(c ? 'تعديل القسم' : 'قسم جديد', body,
+      '<button class="btn" data-act="classes">رجوع</button>' +
+      '<button class="btn btn-primary" data-act="class-save">حفظ القسم</button>');
+    if (c) {
+      el('cf-students').value = c.students.map(function (s) {
+        return [s.id, s.name, s.birth].join(', ');
+      }).join('\n');
+    }
+  }
+
+  function saveClass() {
+    var name = el('cf-name').value.trim();
+    if (!name) { toast('اكتب اسم القسم'); return; }
+    var students = parseStudentsText(el('cf-students').value);
+    var c = editingClassId ? getClass(editingClassId) : null;
+    if (c) {
+      c.name = name;
+      c.students = students;
+    } else {
+      var nc = { id: uid('c'), name: name, students: students };
+      state.classes.push(nc);
+      if (!state.ui.classId) state.ui.classId = nc.id;
+    }
+    save();
+    openClasses();
+    render();
+    toast(c ? 'تم تعديل القسم' : 'تمت إضافة القسم');
+  }
+
+  function confirmDeleteClass(id) {
+    var c = getClass(id);
+    if (!c) return;
+    openModal('حذف القسم',
+      '<p>هل تريد حذف قسم <b>' + esc(c.name) + '</b> مع كل نقط التنقيط الخاصة به؟</p>' +
+      '<p class="hint">لا يمكن التراجع عن هذه العملية.</p>',
+      '<button class="btn" data-act="classes">إلغاء</button>' +
+      '<button class="btn btn-danger" data-act="class-delete" data-id="' + esc(c.id) + '">حذف القسم</button>');
+  }
+
+  function deleteClass(id) {
+    var c = getClass(id);
+    if (!c) return;
+    delete state.scores[c.id];
+    state.classes = state.classes.filter(function (x) { return x.id !== id; });
+    if (state.ui.classId === id) state.ui.classId = state.classes.length ? state.classes[0].id : '';
+    undoStack = [];
+    save();
+    openClasses();
+    render();
+    toast('تم حذف القسم');
+  }
+
+  function openImport() {
+    var body =
+      '<p class="hint">اختر ملف CSV أو نصًا (txt/tsv)، أو الصق الجدول من Excel مباشرة.<br>الأعمدة: <b>القسم، رقم التلميذ، الاسم الكامل، تاريخ الازدياد</b>. سطر العناوين يُتجاهل تلقائيًا، وسطر فيه اسم القسم وحده يبدأ قسمًا جديدًا.</p>' +
+      '<div class="fld"><label for="imp-file">ملف الأقسام</label>' +
+        '<input type="file" id="imp-file" accept=".csv,.tsv,.txt,text/csv,text/plain"></div>' +
+      '<div class="fld"><label for="imp-text">أو الصق الجدول هنا</label>' +
+        '<textarea id="imp-text" rows="8" placeholder="2 باك 1, D167000168, امجاض نعيمة, 25/09/2009"></textarea></div>' +
+      '<label style="display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#4b5b68">' +
+        '<input type="checkbox" id="imp-replace"> استبدال الأقسام الحالية بدل الإضافة إليها (تُحذف النقط الحالية)</label>';
+    openModal('استيراد الأقسام', body,
+      '<button class="btn" data-act="classes">رجوع</button>' +
+      '<button class="btn btn-primary" data-act="import-go">استيراد</button>');
+  }
+
+  function parseClassesTable(text) {
+    var lines = String(text || '').split(/\r?\n/).filter(function (l) { return l.trim() && !/^#/.test(l.trim()); });
+    if (!lines.length) return [];
+    var first = splitRow(lines[0]);
+    var isHeader = first.length >= 3 && /قسم|class/i.test(first[0]) && /اسم|name/i.test((first[1] || '') + ' ' + (first[2] || ''));
+    if (isHeader) lines.shift();
+    var out = [], byName = {};
+    lines.forEach(function (line) {
+      var p = splitRow(line).filter(function (x, i, a) { return true; });
+      if (!p.length) return;
+      var clsName, id, name, birth;
+      if (p.length === 1) {
+        clsName = p[0].replace(/^قسم\s*:?\s*/, '');
+        if (!byName[clsName]) { byName[clsName] = { name: clsName, students: [] }; out.push(byName[clsName]); }
+        return;
+      }
+      if (p.length === 2) { clsName = p[0]; id = uid('s'); name = p[1]; birth = ''; }
+      else { clsName = p[0]; id = p[1] || uid('s'); name = p[2] || ''; birth = p[3] || ''; }
+      clsName = clsName || 'قسم مستورد';
+      if (!byName[clsName]) { byName[clsName] = { name: clsName, students: [] }; out.push(byName[clsName]); }
+      if (name) byName[clsName].students.push({ id: id, name: name, birth: birth });
+    });
+    return out.filter(function (c) { return c.name; });
+  }
+
+  function importGo() {
+    var text = el('imp-text').value.trim();
+    if (!text) { toast('اختر ملفًا أو الصق الجدول أولًا'); return; }
+    var parsed = parseClassesTable(text);
+    if (!parsed.length) { toast('لم يتم العثور على أقسام في النص'); return; }
+    var replace = el('imp-replace').checked;
+    if (replace) { state.classes = []; state.scores = {}; }
+    parsed.forEach(function (p) {
+      var existing = null;
+      if (!replace) {
+        existing = state.classes.filter(function (c) { return c.name === p.name; })[0] || null;
+      }
+      if (existing) {
+        existing.students = existing.students.concat(p.students);
+      } else {
+        state.classes.push({ id: uid('c'), name: p.name, students: p.students });
+      }
+    });
+    if (!state.classes.some(function (c) { return c.id === state.ui.classId; })) {
+      state.ui.classId = state.classes.length ? state.classes[0].id : '';
+    }
+    undoStack = [];
+    save();
+    closeModal();
+    render();
+    toast('تم استيراد ' + parsed.length + ' قسم');
+  }
+
+  /* ================= weeks ================= */
+  function yearStart() {
+    var m = String(state.settings.year || '').match(/^(\d{4})/);
+    if (m) return parseInt(m[1], 10);
+    return parseInt(academicYear().slice(0, 4), 10);
+  }
+
+  // أسابيع الموسم: من الأسبوع الذي يحتضن فاتح شتنبر إلى نهاية يونيو (الاثنين → الجمعة)
+  function buildWeeks() {
+    var y = yearStart();
+    var mon = mondayOf(new Date(y, 8, 1));
+    var end = new Date(y + 1, 5, 25);
+    var out = [], n = 0;
+    while (mon <= end) {
+      var thu = addDays(mon, 3);
+      out.push({
+        iso: ymd(mon),
+        end: ymd(addDays(mon, 4)),
+        monthKey: ymd(thu).slice(0, 7),
+        n: ++n
+      });
+      mon = addDays(mon, 7);
+    }
+    return out;
+  }
+
+  function weekByISO(iso) {
+    var all = buildWeeks();
+    for (var i = 0; i < all.length; i++) if (all[i].iso === iso) return all[i];
+    return null;
+  }
+
+  function groupWeeks(weeks) {
+    var groups = [];
+    weeks.forEach(function (w) {
+      var g = groups.length ? groups[groups.length - 1] : null;
+      if (!g || g.key !== w.monthKey) {
+        g = { key: w.monthKey, weeks: [] };
+        groups.push(g);
+      }
+      g.weeks.push(w);
+    });
+    return groups;
+  }
+
+  function monthOptions() {
+    var seen = {}, out = [];
+    buildWeeks().forEach(function (w) {
+      if (!seen[w.monthKey]) { seen[w.monthKey] = 1; out.push(w.monthKey); }
+    });
+    return out;
+  }
+
+  function weeksOfMonth(key) {
+    return buildWeeks().filter(function (w) { return w.monthKey === key; });
+  }
+
+  function weekLabel(w) {
+    return 'الأسبوع ' + w.n + ' (' + fmtDM(w.iso) + ' → ' + fmtDM(w.end) + ')';
+  }
+
+  /* ================= scores ================= */
+  function studentScores(classId, stuId) {
+    if (!state.scores[classId]) return {};
+    return state.scores[classId][stuId] || {};
+  }
+
+  function getScore(classId, stuId, weekISO) {
+    var s = studentScores(classId, stuId);
+    return typeof s[weekISO] === 'number' ? s[weekISO] : 0;
+  }
+
+  function setScore(classId, stuId, weekISO, v) {
+    if (!state.scores[classId]) state.scores[classId] = {};
+    if (!state.scores[classId][stuId]) state.scores[classId][stuId] = {};
+    if (v) state.scores[classId][stuId][weekISO] = v;
+    else delete state.scores[classId][stuId][weekISO];
+  }
+
+  function sum(arr) { return arr.reduce(function (a, b) { return a + b; }, 0); }
+
+  function studentTotal(classId, stuId) {
+    var s = studentScores(classId, stuId), t = 0;
+    for (var k in s) if (s.hasOwnProperty(k)) t += s[k];
+    return t;
+  }
+
+  /* ================= UI: grid ================= */
+  function cellHTML(cls, stuId, w) {
+    var v = getScore(cls.id, stuId, w.iso);
+    var k = v > 0 ? ' pos' : (v < 0 ? ' neg' : '');
+    var txt = v > 0 ? '+' + v : (v < 0 ? '−' + Math.abs(v) : '');
+    return '<td class="cell' + k + '" data-act="cell" data-stu="' + esc(stuId) + '" data-week="' + w.iso + '">' + txt + '</td>';
+  }
+
+  function gridHTML(cls, weeks, groups) {
+    var nWeeks = weeks.length;
+    var head =
+      '<thead>' +
+        '<tr class="m-row">' +
+          '<th class="sticky-name" rowspan="2">التلميذ</th>' +
+          groups.map(function (g) {
+            return '<th class="mon" colspan="' + g.weeks.length + '">' + esc(monthLabel(g.key, true)) + '</th>';
+          }).join('') +
+          '<th class="sticky-total" rowspan="2">المجموع</th>' +
+        '</tr>' +
+        '<tr class="w-row">' +
+          weeks.map(function (w) {
+            return '<th class="wk"><b>' + w.n + '</b><span>' + fmtDM(w.iso) + '</span></th>';
+          }).join('') +
+        '</tr>' +
+      '</thead>';
+
+    var body = cls.students.map(function (st, i) {
+      return '<tr data-row="' + esc(st.id) + '">' +
+        '<td class="sticky-name"><span class="rn">' + (i + 1) + '</span>' + esc(st.name) + '</td>' +
+        weeks.map(function (w) { return cellHTML(cls, st.id, w); }).join('') +
+        '<td class="sticky-total row-total">' + (studentTotal(cls.id, st.id) || '') + '</td>' +
+      '</tr>';
+    }).join('');
+
+    var foot =
+      '<tfoot><tr>' +
+        '<td class="sticky-name">مجموع القسم</td>' +
+        weeks.map(function (w) {
+          var t = sum(cls.students.map(function (st) { return getScore(cls.id, st.id, w.iso); }));
+          return '<td class="col-total" data-week="' + w.iso + '">' + (t || '') + '</td>';
+        }).join('') +
+        '<td class="sticky-total">' +
+          (sum(cls.students.map(function (st) { return studentTotal(cls.id, st.id); })) || '') +
+        '</td>' +
+      '</tr></tfoot>';
+
+    return '<table class="pt-table"><colgroup><col>' +
+      new Array(nWeeks + 1).join('<col style="width:38px">') +
+      '<col style="width:58px"></colgroup>' + head +
+      '<tbody>' + (body || '<tr><td colspan="' + (nWeeks + 2) + '">لا يوجد تلاميذ في هذا القسم.</td></tr>') + '</tbody>' +
+      foot + '</table>';
+  }
+
+  function renderGrid() {
+    var view = el('view-grid');
+    if (!state.classes.length) {
+      view.innerHTML = '<div class="panel empty">لا توجد أقسام. أضف قسمًا أو استورد قائمة من زر «الأقسام» في الأعلى.</div>';
+      return;
+    }
+    var cls = getClass(state.ui.classId);
+    if (!cls) { state.ui.classId = state.classes[0].id; cls = getClass(state.ui.classId); }
+    var weeks = buildWeeks();
+    var groups = groupWeeks(weeks);
+    var isAdd = state.ui.mode !== 'sub';
+
+    var toolbar =
+      '<div class="panel no-print">' +
+        '<div class="row">' +
+          '<div class="fld"><label for="sel-class">القسم</label>' +
+            '<select id="sel-class" data-act="class">' +
+            state.classes.map(function (c) {
+              return '<option value="' + esc(c.id) + '"' + (c.id === cls.id ? ' selected' : '') + '>' + esc(c.name) + ' — ' + c.students.length + ' تلميذ</option>';
+            }).join('') +
+            '</select></div>' +
+          '<div class="fld"><label>طريقة التنقيط</label>' +
+            '<div class="seg" role="group" aria-label="طريقة التنقيط">' +
+              '<button type="button" data-act="mode" data-mode="add" class="' + (isAdd ? 'on' : '') + '">➕ إضافة نقطة</button>' +
+              '<button type="button" data-act="mode" data-mode="sub" class="' + (isAdd ? '' : 'on danger') + '">➖ خصم نقطة</button>' +
+            '</div></div>' +
+          '<button class="btn" data-act="undo" ' + (undoStack.length ? '' : 'disabled') + '>↶ تراجع</button>' +
+          '<span class="mode-hint">انقر الخانة لتطبيق: <b>' + (isAdd ? 'إضافة نقطة' : 'خصم نقطة') + '</b> — نقرة مزدوجة تُصفّر الخانة.</span>' +
+        '</div>' +
+      '</div>';
+
+    var legend =
+      '<div class="legend"><span><i class="lg-pos"></i>نقطة موجبة</span>' +
+        '<span><i class="lg-neg"></i>نقطة سالبة</span>' +
+        '<span>الأرقام أعلى الخانات هي رقم الأسبوع وتاريخ الاثنين.</span></div>';
+
+    view.innerHTML = toolbar +
+      '<div class="panel grid-panel no-print" style="padding:8px">' +
+        '<div class="grid-scroll" id="grid-scroll">' + gridHTML(cls, weeks, groups) + '</div>' +
+      '</div>' + legend;
+  }
+
+  function rerenderGrid() {
+    var sc = el('grid-scroll');
+    var left = sc ? sc.scrollLeft : 0, top = sc ? sc.scrollTop : 0;
+    renderGrid();
+    sc = el('grid-scroll');
+    if (sc) { sc.scrollLeft = left; sc.scrollTop = top; }
+  }
+
+  function applyDelta(td, delta) {
+    var stuId = td.getAttribute('data-stu');
+    var weekISO = td.getAttribute('data-week');
+    var clsId = state.ui.classId;
+    var prev = getScore(clsId, stuId, weekISO);
+    setScore(clsId, stuId, weekISO, prev + delta);
+    undoStack.push({ classId: clsId, stuId: stuId, week: weekISO, prev: prev });
+    if (undoStack.length > 40) undoStack.shift();
+    save();
+    rerenderGrid();
+    if (state.ui.tab === 'print') renderPrint();
+  }
+
+  function clearCell(td) {
+    var stuId = td.getAttribute('data-stu');
+    var weekISO = td.getAttribute('data-week');
+    var clsId = state.ui.classId;
+    var prev = getScore(clsId, stuId, weekISO);
+    if (!prev) return;
+    setScore(clsId, stuId, weekISO, 0);
+    undoStack.push({ classId: clsId, stuId: stuId, week: weekISO, prev: prev });
+    save();
+    rerenderGrid();
+    if (state.ui.tab === 'print') renderPrint();
+  }
+
+  function undo() {
+    var op = undoStack.pop();
+    if (!op) return;
+    setScore(op.classId, op.stuId, op.week, op.prev);
+    state.ui.classId = op.classId;
+    save();
+    rerenderGrid();
+    if (state.ui.tab === 'print') renderPrint();
+    toast('تم التراجع');
+  }
+
+  /* ================= reports / PDF ================= */
+  function currentWeeks() {
+    if (state.ui.kind === 'month') return weeksOfMonth(state.ui.month);
+    var w = weekByISO(state.ui.week);
+    return w ? [w] : [];
+  }
+
+  function sheetHead(title, periodLabel) {
+    var st = state.settings;
+    var cls = getClass(state.ui.classId);
+    return '<div class="sheet-top">' +
+      '<div class="sheet-head-right">' +
+        '<div class="sheet-kingdom">المملكة المغربية</div>' +
+        '<div>وزارة التربية الوطنية والتعليم الأولي والتكوين المهني والتأهيل</div>' +
+        '<div class="sheet-school">' + esc(st.school || 'المؤسسة التعليمية') + '</div>' +
+      '</div>' +
+      '<div class="sheet-head-center">' +
+        '<div class="sheet-subject">مادة ' + esc(st.subject || 'الفلسفة') + '</div>' +
+        '<div class="sheet-title">' + title + '</div>' +
+        '<div class="sheet-year">الموسم الدراسي: ' + esc(st.year || '') + '</div>' +
+      '</div>' +
+      '<div class="sheet-head-left">' +
+        '<div>القسم: <b>' + esc(cls ? cls.name : '') + '</b></div>' +
+        '<div>الفترة: ' + esc(periodLabel) + '</div>' +
+        '<div>تاريخ الإصدار: ' + fmtDate(ymd(new Date())) + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function sheetFoot(stats, grand) {
+    var st = state.settings;
+    return '<div class="sheet-foot">' +
+      '<div class="sheet-stats">' +
+        stats.map(function (s) { return '<div>' + s[0] + ': <b>' + s[1] + '</b></div>'; }).join('') +
+        '<div>المجموع العام: <b>' + grand + '</b></div>' +
+        (state.ui.note ? '<div class="sheet-note">ملاحظات: ' + esc(state.ui.note) + '</div>' : '') +
+      '</div>' +
+      '<div class="sheet-sign">' +
+        '<div class="sign-label">إمضاء الأستاذ(ة)</div>' +
+        '<div class="sign-name">' + esc(st.teacher || 'الاسم الكامل للأستاذ(ة)') + '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function buildWeekSheet() {
+    var cls = getClass(state.ui.classId);
+    var w = weekByISO(state.ui.week);
+    if (!cls || !w) return '<div class="sheet"><div class="sheet-empty">لا يوجد قسم أو أسبوع محدد.</div></div>';
+    var rows = cls.students.map(function (st) {
+      var v = getScore(cls.id, st.id, w.iso);
+      var monthTotal = sum(weeksOfMonth(w.monthKey).map(function (x) { return getScore(cls.id, st.id, x.iso); }));
+      return { st: st, v: v, monthTotal: monthTotal, all: studentTotal(cls.id, st.id) };
+    });
+    if (state.ui.hideZero) rows = rows.filter(function (r) { return r.v || r.monthTotal || r.all; });
+
+    var pos = sum(rows.map(function (r) { return r.v > 0 ? r.v : 0; }));
+    var neg = sum(rows.map(function (r) { return r.v < 0 ? r.v : 0; }));
+    var grand = sum(rows.map(function (r) { return r.v; }));
+
+    var table =
+      '<table class="rep-table">' +
+        '<colgroup><col style="width:5%"><col style="width:12%"><col style="width:31%"><col style="width:15%"><col style="width:14%"><col style="width:12%"><col style="width:11%"></colgroup>' +
+        '<thead><tr><th>م</th><th>رقم التلميذ</th><th>الاسم الكامل</th><th>تاريخ الازدياد</th>' +
+          '<th>نقطة الأسبوع<br><span style="font-weight:600;font-size:8.5pt">' + fmtDM(w.iso) + ' → ' + fmtDM(w.end) + '</span></th>' +
+          '<th>مجموع الشهر</th><th>المجموع العام</th></tr></thead>' +
+        '<tbody>' + (rows.map(function (r, i) {
+          return '<tr>' +
+            '<td>' + (i + 1) + '</td>' +
+            '<td>' + esc(r.st.id) + '</td>' +
+            '<td class="name">' + esc(r.st.name) + '</td>' +
+            '<td>' + esc(r.st.birth) + '</td>' +
+            '<td class="' + (r.v > 0 ? 'pt-pos' : (r.v < 0 ? 'pt-neg' : '')) + '">' + (r.v > 0 ? '+' + r.v : (r.v < 0 ? '−' + Math.abs(r.v) : '')) + '</td>' +
+            '<td>' + (r.monthTotal || '') + '</td>' +
+            '<td class="total">' + (r.all || '') + '</td>' +
+          '</tr>';
+        }).join('') || '<tr><td colspan="7">لا يوجد تلاميذ لعرضهم.</td></tr>') + '</tbody>' +
+      '</table>';
+
+    return '<div class="sheet is-portrait">' +
+      sheetHead('لائحة التنقيط الأسبوعية', 'الأسبوع ' + w.n + ' — من ' + fmtDate(w.iso) + ' إلى ' + fmtDate(w.end)) +
+      table +
+      sheetFoot([['عدد التلاميذ', rows.length], ['النقط الموجبة', pos], ['النقط السالبة', neg]], grand) +
+    '</div>';
+  }
+
+  function buildMonthSheet() {
+    var cls = getClass(state.ui.classId);
+    var weeks = weeksOfMonth(state.ui.month);
+    if (!cls || !weeks.length) return '<div class="sheet"><div class="sheet-empty">لا يوجد قسم أو شهر محدد.</div></div>';
+    var rows = cls.students.map(function (st) {
+      var vals = weeks.map(function (w) { return getScore(cls.id, st.id, w.iso); });
+      return { st: st, vals: vals, total: sum(vals) };
+    });
+    if (state.ui.hideZero) rows = rows.filter(function (r) { return r.total; });
+    var nW = weeks.length;
+
+    var head = '<thead><tr><th style="width:4%">م</th><th style="width:22%">الاسم الكامل</th><th style="width:10%">تاريخ الازدياد</th>' +
+      weeks.map(function (w) {
+        return '<th>الأسبوع ' + w.n + '<br><span style="font-weight:600;font-size:8pt">' + fmtDM(w.iso) + '</span></th>';
+      }).join('') +
+      '<th style="width:9%">مجموع الشهر</th></tr></thead>';
+
+    var body = rows.map(function (r, i) {
+      return '<tr><td>' + (i + 1) + '</td><td class="name">' + esc(r.st.name) + '</td><td>' + esc(r.st.birth) + '</td>' +
+        r.vals.map(function (v) {
+          return '<td class="' + (v > 0 ? 'pt-pos' : (v < 0 ? 'pt-neg' : '')) + '">' + (v > 0 ? '+' + v : (v < 0 ? '−' + Math.abs(v) : '')) + '</td>';
+        }).join('') +
+        '<td class="total">' + (r.total || '') + '</td></tr>';
+    }).join('');
+
+    var footRow = '<tfoot><tr><td colspan="3">مجموع القسم في الأسبوع</td>' +
+      weeks.map(function (w) {
+        var t = sum(cls.students.map(function (st) { return getScore(cls.id, st.id, w.iso); }));
+        return '<td>' + (t || '') + '</td>';
+      }).join('') +
+      '<td>' + (sum(rows.map(function (r) { return r.total; })) || '') + '</td></tr></tfoot>';
+
+    var pos = 0, neg = 0;
+    rows.forEach(function (r) { r.vals.forEach(function (v) { if (v > 0) pos += v; else neg += v; }); });
+
+    var table = '<table class="rep-table' + (nW > 4 ? ' compact' : '') + '">' + head +
+      '<tbody>' + (body || '<tr><td colspan="' + (nW + 4) + '">لا يوجد تلاميذ لعرضهم.</td></tr>') + '</tbody>' + footRow + '</table>';
+
+    var first = weeks[0], last = weeks[weeks.length - 1];
+    return '<div class="sheet is-landscape">' +
+      sheetHead('لائحة التنقيط الشهرية', monthLabel(state.ui.month, false) + ' — من ' + fmtDate(first.iso) + ' إلى ' + fmtDate(last.end)) +
+      table +
+      sheetFoot([['عدد التلاميذ', rows.length], ['عدد الأسابيع', nW], ['النقط الموجبة', pos], ['النقط السالبة', neg]],
+        sum(rows.map(function (r) { return r.total; }))) +
+    '</div>';
+  }
+
+  function buildSheet() {
+    return state.ui.kind === 'month' ? buildMonthSheet() : buildWeekSheet();
+  }
+
+  function renderPrint() {
+    var view = el('view-print');
+    if (!state.classes.length) {
+      view.innerHTML = '<div class="panel empty">لا توجد أقسام. أضفها من زر «الأقسام» في الأعلى.</div>';
+      return;
+    }
+    var weeks = buildWeeks();
+    var isMonth = state.ui.kind === 'month';
+    if (!isMonth && !weekByISO(state.ui.week)) state.ui.week = nearestWeek(weeks).iso;
+    if (isMonth && monthOptions().indexOf(state.ui.month) === -1) state.ui.month = nearestWeek(weeks).monthKey;
+
+    var controls =
+      '<div class="panel no-print">' +
+        '<div class="row">' +
+          '<div class="fld"><label for="sel-class2">القسم</label>' +
+            '<select id="sel-class2" data-act="class">' +
+            state.classes.map(function (c) {
+              return '<option value="' + esc(c.id) + '"' + (c.id === state.ui.classId ? ' selected' : '') + '>' + esc(c.name) + '</option>';
+            }).join('') +
+            '</select></div>' +
+          '<div class="fld"><label>المادة</label>' +
+            '<div class="seg">' +
+              '<button type="button" data-act="kind" data-kind="week" class="' + (isMonth ? '' : 'on') + '">أسبوعي</button>' +
+              '<button type="button" data-act="kind" data-kind="month" class="' + (isMonth ? 'on' : '') + '">شهري</button>' +
+            '</div></div>' +
+          '<div class="fld"><label for="sel-period">' + (isMonth ? 'الشهر' : 'الأسبوع') + '</label>' +
+            '<select id="sel-period" data-act="period">' +
+              (isMonth
+                ? monthOptions().map(function (k) {
+                    var ws = weeksOfMonth(k);
+                    return '<option value="' + k + '"' + (k === state.ui.month ? ' selected' : '') + '>' +
+                      monthLabel(k, false) + ' (' + ws.length + ' أسابيع)</option>';
+                  }).join('')
+                : weeks.map(function (w) {
+                    return '<option value="' + w.iso + '"' + (w.iso === state.ui.week ? ' selected' : '') + '>' + weekLabel(w) + '</option>';
+                  }).join('')) +
+            '</select></div>' +
+          '<label class="fld" style="flex-direction:row;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#4b5b68">' +
+            '<input type="checkbox" data-act="hidezero"' + (state.ui.hideZero ? ' checked' : '') + '> إخفاء من لا نقطة له' +
+          '</label>' +
+          '<button class="btn btn-primary" data-act="print">🖨️ طباعة / حفظ PDF</button>' +
+        '</div>' +
+        '<div class="row" style="margin-top:10px">' +
+          '<div class="fld" style="flex:1;min-width:260px"><label for="inp-note">ملاحظة تظهر أسفل الورقة (اختياري)</label>' +
+            '<input id="inp-note" data-act="note" type="text" value="' + esc(state.ui.note) + '" placeholder="مثال: التنقيط يخص أعمال الأسابيع الموالية"></div>' +
+        '</div>' +
+        '<p class="hint" style="margin:8px 0 0;font-size:12.5px;color:#6b7b8a">عند الطباعة اختر «حفظ بصيغة PDF» في نافذة المتصفح. ' +
+          (isMonth ? 'الورقة أفقية A4 لتستوعب أسابيع الشهر.' : 'الورقة عمودية A4.') + '</p>' +
+      '</div>';
+
+    view.innerHTML = controls + '<div class="sheet-wrap" id="sheet-preview">' + buildSheet() + '</div>';
+  }
+
+  function nearestWeek(weeks) {
+    var today = ymd(new Date()), best = weeks[0];
+    for (var i = 0; i < weeks.length; i++) {
+      if (weeks[i].iso <= today) best = weeks[i];
+    }
+    return best;
+  }
+
+  function doPrint() {
+    el('print-area').innerHTML = buildSheet();
+    setTimeout(function () { window.print(); }, 60);
+  }
+
+  /* ================= tabs / header ================= */
+  function renderHeader() {
+    var st = state.settings;
+    el('hdr-sub').textContent = 'مادة ' + (st.subject || 'الفلسفة');
+    el('hdr-school').textContent = st.school || 'المؤسسة التعليمية';
+    el('hdr-year').textContent = 'الموسم ' + (st.year || '');
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
+      t.classList.toggle('active', t.getAttribute('data-tab') === state.ui.tab);
+    });
+    el('view-grid').classList.toggle('hidden', state.ui.tab !== 'grid');
+    el('view-print').classList.toggle('hidden', state.ui.tab !== 'print');
+  }
+
+  function render() {
+    renderHeader();
+    if (state.ui.tab === 'print') renderPrint();
+    else renderGrid();
+  }
+
+  /* ================= modal / toast ================= */
+  var toastTimer;
+  function toast(msg) {
+    var t = el('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  function openModal(title, bodyHTML, footHTML) {
+    el('modal-title').textContent = title;
+    el('modal-body').innerHTML = bodyHTML;
+    el('modal-foot').innerHTML = footHTML;
+    var d = el('modal');
+    if (typeof d.showModal === 'function') d.showModal();
+    else d.setAttribute('open', '');
+  }
+  function closeModal() {
+    var d = el('modal');
+    if (typeof d.close === 'function') d.close();
+    else d.removeAttribute('open');
+  }
+
+  function openSettings() {
+    var st = state.settings;
+    var body =
+      '<div class="fld"><label for="st-teacher">اسم الأستاذ(ة)</label><input id="st-teacher" value="' + esc(st.teacher) + '"></div>' +
+      '<div class="fld"><label for="st-school">المؤسسة</label><input id="st-school" value="' + esc(st.school) + '"></div>' +
+      '<div class="fld"><label for="st-subject">المادة</label><input id="st-subject" value="' + esc(st.subject) + '"></div>' +
+      '<div class="fld"><label for="st-year">الموسم الدراسي</label><input id="st-year" value="' + esc(st.year) + '"></div>' +
+      '<p class="hint">إدارة الأقسام والتلاميذ من زر «الأقسام» في الأعلى؛ هذا الملف مستقل عن تطبيق الغياب.</p>';
+    openModal('الإعدادات', body,
+      '<button class="btn" data-act="close-modal">إلغاء</button>' +
+      '<button class="btn btn-primary" data-act="save-settings">حفظ</button>');
+  }
+
+  function saveSettings() {
+    state.settings.teacher = el('st-teacher').value.trim();
+    state.settings.school = el('st-school').value.trim();
+    state.settings.subject = el('st-subject').value.trim() || 'الفلسفة';
+    var y = el('st-year').value.trim();
+    if (y) state.settings.year = y;
+    save();
+    closeModal();
+    render();
+    toast('تم حفظ الإعدادات');
+  }
+
+  /* ================= delete scores (week / month) ================= */
+  var delKind = 'week';
+
+  function openDelete() {
+    if (!state.classes.length) { toast('لا توجد أقسام بعد'); return; }
+    delKind = 'week';
+    var weeks = buildWeeks();
+    var cur = nearestWeek(weeks);
+    var curWeek = weekByISO(state.ui.week) ? state.ui.week : cur.iso;
+    var curMonth = monthOptions().indexOf(state.ui.month) !== -1 ? state.ui.month : cur.monthKey;
+    var cls = getClass(state.ui.classId);
+    var body =
+      '<p class="hint">يُحذف التنقيط فقط، ولا يُحذف التلاميذ ولا الأقسام.</p>' +
+      '<div class="fld"><label>نوع الحذف</label><div class="seg">' +
+        '<button type="button" id="del-k-week" data-act="del-kind" data-kind="week" class="on">أسبوعي</button>' +
+        '<button type="button" id="del-k-month" data-act="del-kind" data-kind="month">شهري</button>' +
+      '</div></div>' +
+      '<div class="fld" id="del-week-wrap"><label for="del-week">الأسبوع</label><select id="del-week">' +
+        weeks.map(function (w) {
+          return '<option value="' + w.iso + '"' + (w.iso === curWeek ? ' selected' : '') + '>' + weekLabel(w) + '</option>';
+        }).join('') + '</select></div>' +
+      '<div class="fld hidden" id="del-month-wrap"><label for="del-month">الشهر</label><select id="del-month">' +
+        monthOptions().map(function (k) {
+          return '<option value="' + k + '"' + (k === curMonth ? ' selected' : '') + '>' + monthLabel(k, false) + '</option>';
+        }).join('') + '</select></div>' +
+      '<div class="fld"><label for="del-scope">النطاق</label><select id="del-scope">' +
+        '<option value="one">القسم الحالي فقط' + (cls ? ' (' + esc(cls.name) + ')' : '') + '</option>' +
+        '<option value="all">جميع الأقسام</option></select></div>';
+    openModal('حذف البيانات', body,
+      '<button class="btn" data-act="close-modal">إلغاء</button>' +
+      '<button class="btn btn-danger" data-act="del-go">🗑️ حذف</button>');
+  }
+
+  function renderDeleteKind() {
+    el('del-week-wrap').classList.toggle('hidden', delKind !== 'week');
+    el('del-month-wrap').classList.toggle('hidden', delKind !== 'month');
+    el('del-k-week').classList.toggle('on', delKind === 'week');
+    el('del-k-month').classList.toggle('on', delKind === 'month');
+  }
+
+  function matchesPeriod(kind, weekISO, key) {
+    if (kind === 'week') return weekISO === key;
+    return weeksOfMonth(key).some(function (w) { return w.iso === weekISO; });
+  }
+
+  function classesForScope(scope) {
+    if (scope === 'all') return state.classes.slice();
+    var c = getClass(state.ui.classId);
+    return c ? [c] : [];
+  }
+
+  function countPeriod(kind, key, scope) {
+    var n = 0;
+    classesForScope(scope).forEach(function (cls) {
+      var sc = state.scores[cls.id] || {};
+      Object.keys(sc).forEach(function (stu) {
+        Object.keys(sc[stu]).forEach(function (w) { if (matchesPeriod(kind, w, key)) n++; });
+      });
+    });
+    return n;
+  }
+
+  function askDelete() {
+    var kind = delKind;
+    var key = kind === 'week' ? el('del-week').value : el('del-month').value;
+    var scope = el('del-scope').value;
+    var n = countPeriod(kind, key, scope);
+    if (!n) { toast('لا توجد نقط في هذه الفترة'); return; }
+    var label = kind === 'week' ? weekLabel(weekByISO(key)) : monthLabel(key, false);
+    var cls = getClass(state.ui.classId);
+    var scopeLabel = scope === 'all' ? 'جميع الأقسام' : 'القسم ' + (cls ? cls.name : '');
+    openModal('تأكيد الحذف',
+      '<p>سيتم حذف <b>' + n + '</b> نقطة من ' + esc(label) + ' — ' + esc(scopeLabel) + '.</p>' +
+      '<p class="hint">لا يمكن التراجع عن هذه العملية.</p>',
+      '<button class="btn" data-act="delete-data">رجوع</button>' +
+      '<button class="btn btn-danger" data-act="del-confirm" data-kind="' + kind + '" data-key="' + esc(key) + '" data-scope="' + scope + '">تأكيد الحذف</button>');
+  }
+
+  function deletePeriod(kind, key, scope) {
+    var n = 0;
+    classesForScope(scope).forEach(function (cls) {
+      var sc = state.scores[cls.id];
+      if (!sc) return;
+      Object.keys(sc).forEach(function (stu) {
+        Object.keys(sc[stu]).forEach(function (w) {
+          if (matchesPeriod(kind, w, key)) { delete sc[stu][w]; n++; }
+        });
+        if (!Object.keys(sc[stu]).length) delete sc[stu];
+      });
+      if (!Object.keys(sc).length) delete state.scores[cls.id];
+    });
+    undoStack = [];
+    save();
+    closeModal();
+    render();
+    toast(n ? 'تم حذف ' + n + ' نقطة' : 'لا توجد نقط في هذه الفترة');
+  }
+
+  /* ================= events ================= */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-act]');
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+
+    if (act === 'cell') { applyDelta(t, state.ui.mode === 'sub' ? -1 : 1); return; }
+    if (act === 'tab') { state.ui.tab = t.getAttribute('data-tab'); save(); render(); return; }
+    if (act === 'mode') { state.ui.mode = t.getAttribute('data-mode'); save(); renderGrid(); return; }
+    if (act === 'undo') { undo(); return; }
+    if (act === 'kind') { state.ui.kind = t.getAttribute('data-kind'); save(); renderPrint(); return; }
+    if (act === 'print') { doPrint(); return; }
+    if (act === 'settings') { openSettings(); return; }
+    if (act === 'classes') { openClasses(); return; }
+    if (act === 'class-new') { openClassForm(null); return; }
+    if (act === 'class-edit') { openClassForm(t.getAttribute('data-id')); return; }
+    if (act === 'class-del') { confirmDeleteClass(t.getAttribute('data-id')); return; }
+    if (act === 'class-delete') { deleteClass(t.getAttribute('data-id')); return; }
+    if (act === 'class-save') { saveClass(); return; }
+    if (act === 'class-import') { openImport(); return; }
+    if (act === 'import-go') { importGo(); return; }
+    if (act === 'delete-data') { openDelete(); return; }
+    if (act === 'del-kind') { delKind = t.getAttribute('data-kind'); renderDeleteKind(); return; }
+    if (act === 'del-go') { askDelete(); return; }
+    if (act === 'del-confirm') { deletePeriod(t.getAttribute('data-kind'), t.getAttribute('data-key'), t.getAttribute('data-scope')); return; }
+    if (act === 'save-settings') { saveSettings(); return; }
+    if (act === 'close-modal') { closeModal(); return; }
+  });
+
+  document.addEventListener('dblclick', function (e) {
+    var t = e.target.closest('[data-act="cell"]');
+    if (t) clearCell(t);
+  });
+
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'imp-file' && e.target.files && e.target.files[0]) {
+      var fr = new FileReader();
+      fr.onload = function () {
+        el('imp-text').value = String(fr.result || '');
+        toast('تم تحميل الملف؛ اضغط «استيراد»');
+      };
+      fr.readAsText(e.target.files[0], 'UTF-8');
+      return;
+    }
+    var t = e.target.closest('[data-act]');
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    if (act === 'class') { state.ui.classId = t.value; save(); render(); return; }
+    if (act === 'period') {
+      if (state.ui.kind === 'month') state.ui.month = t.value; else state.ui.week = t.value;
+      save(); renderPrint(); return;
+    }
+    if (act === 'hidezero') { state.ui.hideZero = t.checked; save(); renderPrint(); return; }
+  });
+
+  document.addEventListener('input', function (e) {
+    var t = e.target.closest('[data-act="note"]');
+    if (t) { state.ui.note = t.value; el('sheet-preview').innerHTML = buildSheet(); }
+  });
+
+  /* ================= init ================= */
+  loadState();
+  var w0 = nearestWeek(buildWeeks());
+  if (!weekByISO(state.ui.week)) state.ui.week = w0.iso;
+  if (monthOptions().indexOf(state.ui.month) === -1) state.ui.month = w0.monthKey;
+  render();
+
+})();
+
+</script>
+</body>
+</html>
